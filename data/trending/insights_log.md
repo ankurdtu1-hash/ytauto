@@ -58,3 +58,13 @@ Targets: Reach 100 subscribers and 25,000 views within 30 days, scale to 300 sub
 Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1316); हार्दिक अब पंजाब में! IPL 2027 का सबसे बड़ा ट्रेड  (893); टीम इंडिया दो हिस्सों में! IND vs NZ चौथे वनडे से  (893)
 
 Weakest: 22 साल पुराना रिकॉर्ड टूटा! Sharapova के बाद कौन?  (16); Creta-Nexon फेल! Oct 2026 में किस SUV ने मचाया धमा (15); 🏏 GAMBHIR UNDER FIRE! BCCI Ki 3 Badi Khabrein 😱 #S (4)
+
+## 2026-11-30: 14 subs, 7155 views, 29 public Shorts
+
+Indian cricket milestone breakdowns and high-profile OTT movie release announcements consistently drive top views and subscriber interest. Flops stem from generic foreign viral stories, ambiguous sports coaching rumors, and dry automotive or financial market updates. To sustain growth, double down on Indian cricket record stats, creator internet milestones, and major OTT Hindi releases using punchy Hinglish titles with high-curiosity numbers in the first 2 seconds.
+
+Targets: Reach 50 subscribers and 15,000 total views within 30 days, 150 subscribers and 45,000 views within 60 days, and 350 subscribers with 100,000 views within 90 days.
+
+Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1318); हार्दिक अब पंजाब में! IPL 2027 का सबसे बड़ा ट्रेड  (893); टीम इंडिया दो हिस्सों में! IND vs NZ चौथे वनडे से  (893)
+
+Weakest: 🇨🇦 13 Vote Ki Haar Se 30 CRORE Ka Jackpot! 😱 #Shor (9); 🏏 GAMBHIR UNDER FIRE! BCCI Ki 3 Badi Khabrein 😱 #S (6); 🏏 KANE WILLIAMSON Naye Head Coach! Sab Dang 😱 #Sho (1)
