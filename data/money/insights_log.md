@@ -44,3 +44,13 @@ Targets: Reach 50 subscribers and 15,000 total Shorts views in 30 days, 150 subs
 Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1465); Maggi ka asli sach! #Shorts (1060); 🥤 1977 Me Coca-Cola Kyu Bhagi Aur Thums Up Kaise B (446)
 
 Weakest: 🧼 ₹3.50 Ke Powder Ne Surf Excel Ko Kaise Haraya? 😱 (25); 💧 ₹4 Lakh me khareedi ₹7000 Crore ki Bisleri? 😱 #S (3); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (2)
+
+## 2026-11-30: 2 subs, 3659 views, 12 public Shorts
+
+Iconic nostalgia-driven Indian brand origin stories and direct rivalries continue to deliver the channel's highest view counts and retention rates. Content that flopped suffered from overly long scripts and preachy breakdowns like the retail sales analysis. Moving forward, scripts must remain under 45 seconds, open with striking financial numbers, and feature well-known consumer brands.
+
+Targets: Reach 40 subscribers and 12,000 total Shorts views in 30 days, 120 subscribers and 35,000 total views in 60 days, and 300 subscribers and 80,000 total views in 90 days.
+
+Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1465); Maggi ka asli sach! #Shorts (1060); 🥤 1977 Me Coca-Cola Kyu Bhagi Aur Thums Up Kaise B (447)
+
+Weakest: 🧼 ₹3.50 Ke Powder Ne Surf Excel Ko Kaise Haraya? 😱 (25); 💧 ₹4 Lakh me khareedi ₹7000 Crore ki Bisleri? 😱 #S (12); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (2)
