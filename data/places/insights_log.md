@@ -34,3 +34,13 @@ Targets: Reach 100 subscribers and 2,500 views in 30 days, 500 subscribers and 1
 Best: 🗿 70 Ton Ka Khamba Hawa Mein Kyun Latakta Hai? 😱 # (176); Bhutan mein traffic signal kyun nahi hai? #Shorts (111); 🧱 21,196 km lambi wall space se kyun nahi dikhti?  (63)
 
 Weakest: 🏢 1 Hi Building Mein Basa Poora Shehar? 300 Log Ek (52); 🗿 2 Lakh Ton Patthar Kata! Top To Bottom Kaise Ban (42); 🏘️ 30 Feet Zameen Ke Neeche Basa Poora Shehar? 😱 # (42)
+
+## 2026-11-30: 0 subs, 660 views, 11 public Shorts
+
+Videos opening directly with extreme engineering anomalies and specific physical stats generated the highest immediate view velocity, while scripts using meta-intros like 'aaj is complete guide mein' suffered heavy drop-offs. Connecting historical monuments to everyday items like currency notes proved to be a strong engagement trigger. To scale momentum, every Short must skip introductory setup entirely, leading with a visual shock hook in the first two seconds and maintaining a seamless seamless audio loop back to the start.
+
+Targets: Reach 50 subscribers and 2,000 views in 30 days, 200 subscribers and 8,000 views in 60 days, and 500 subscribers with 20,000 views in 90 days.
+
+Best: 🗿 70 Ton Ka Khamba Hawa Mein Kyun Latakta Hai? 😱 # (221); Bhutan mein traffic signal kyun nahi hai? #Shorts (111); 🗿 1600 Saal Se Khula Khada Loha, Phir Bhi Zang Kyu (93)
+
+Weakest: 🧲 52 Ton Ka Magnet! Jahazon ko kheenchta tha ye ma (16); 🌊 2000 Saal Purana Dam! Bina Cement Ke Aaj Bhi Cha (2); 🗿 80 Ton Ka Patthar 216 Feet Upar Kaise Pahunacha? (1)
