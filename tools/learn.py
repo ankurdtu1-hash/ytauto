@@ -84,7 +84,7 @@ def retention(creds):
                                sort="-views", maxResults=200).execute()
         return {row[0]: {"watched_pct": round(row[2]), "subs_gained": int(row[3])} for row in r.get("rows", [])}
     except Exception as e:
-        print(f"analytics failed: {str(e)[:150]}")
+        print(f"analytics failed: {getattr(e, 'reason', '') or str(e)[-300:]}")
         return {}
 
 
