@@ -68,3 +68,13 @@ Targets: Reach 50 subscribers and 15,000 total views within 30 days, 150 subscri
 Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1318); हार्दिक अब पंजाब में! IPL 2027 का सबसे बड़ा ट्रेड  (893); टीम इंडिया दो हिस्सों में! IND vs NZ चौथे वनडे से  (893)
 
 Weakest: 🇨🇦 13 Vote Ki Haar Se 30 CRORE Ka Jackpot! 😱 #Shor (9); 🏏 GAMBHIR UNDER FIRE! BCCI Ki 3 Badi Khabrein 😱 #S (6); 🏏 KANE WILLIAMSON Naye Head Coach! Sab Dang 😱 #Sho (1)
+
+## 2026-11-30: 14 subs, 7163 views, 29 public Shorts
+
+Indian cricket record breakdowns and major Hindi OTT movie updates continue to drive the highest engagement and views for the channel. Flops happen when videos cover speculative coaching rumors without confirmed outcomes or foreign human-interest stories lacking direct Indian relevance. Moving forward, scripts must open with high-stakes numeric hooks focused on top Indian stars and deliver structured, fact-checked explanations ending in seamless loops.
+
+Targets: Reach 35 subscribers and 12,000 total views within 30 days, 80 subscribers and 28,000 views within 60 days, and 175 subscribers with 55,000 views within 90 days.
+
+Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1318); हार्दिक अब पंजाब में! IPL 2027 का सबसे बड़ा ट्रेड  (893); टीम इंडिया दो हिस्सों में! IND vs NZ चौथे वनडे से  (893)
+
+Weakest: 🇨🇦 13 Vote Ki Haar Se 30 CRORE Ka Jackpot! 😱 #Shor (9); 🏏 GAMBHIR UNDER FIRE! BCCI Ki 3 Badi Khabrein 😱 #S (6); 🏏 KANE WILLIAMSON Naye Head Coach! Sab Dang 😱 #Sho (1)
