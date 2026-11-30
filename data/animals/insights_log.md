@@ -44,3 +44,13 @@ Targets: Reach 50 subscribers and 15,000 total Shorts views in 30 days, 200 subs
 Best: 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1240); 🦅 390 km/h ki speed! Ye hai duniya ka sabse tez sh (1019); ⚡ 600 Volt ka jatka dene wali machhli! Ye kaise ho (993)
 
 Weakest: 🐸 -18°C mein jam kar patthar, phir zinda! Ye kaise (17); 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (0)
+
+## 2026-11-30: 7 subs, 4979 views, 12 public Shorts
+
+Native bird tricks like Titihari and extreme physical stats generated your highest view counts, while videos starting with physics preambles flopped completely. Viewers respond best to immediate action, dramatic survival tactics, and recognizable Indian species rather than abstract anatomical explanations. Moving forward, open every Short within 1.5 seconds with visual stunts or numerical hooks while cutting scientific jargon. Keeping content under 45 seconds with smooth seamless audio loops will drive completion rates and subscriber conversion.
+
+Targets: Reach 30 subscribers and 10,000 total Shorts views in 30 days, 100 subscribers and 30,000 views in 60 days, and 300 subscribers with 80,000 views in 90 days.
+
+Best: 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1248); 🦅 390 km/h ki speed! Ye hai duniya ka sabse tez sh (1019); ⚡ 600 Volt ka jatka dene wali machhli! Ye kaise ho (993)
+
+Weakest: 🐸 -18°C mein jam kar patthar, phir zinda! Ye kaise (17); 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (0)
