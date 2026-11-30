@@ -39,9 +39,20 @@ def similar_title(title, n=120):
     new = _words(title)
     for item in reversed(load()[-n:]):
         old = _words(item["title"])
-        if new and old and len(new & old) / len(new | old) >= 0.45:
+        if not (new and old):
+            continue
+        overlap = len(new & old) / len(new | old)
+        # The same headline number with its unit ("52 ton", "230 db") is the same topic even if the rest is reworded.
+        if overlap >= 0.45 or (_figures(title) & _figures(item["title"]) and overlap >= 0.25):
             return item["title"]
     return None
+
+
+def _figures(title):
+    import re
+    t = title.lower().replace(",", "")
+    return {f"{n} {u}" for n, u in re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]+)", t)
+            if u not in STOP and not (n.isdigit() and int(n) <= 10)}
 
 
 def recent_formats(kind, n=5):
