@@ -58,3 +58,13 @@ Targets: Reach 100 subscribers and 1,000 views per Short by Day 30, scale to 500
 Best: 🚗 300 km/h ki speed! Car airbag accident mein kais (197); Phone Battery में छेद हुआ तो क्या होगा? Shocking R (102); हवाई जहाज़ की खिड़की गोल क्यों होती है? 3 Quick Fa (98)
 
 Weakest: दूध उबलकर बाहर क्यों गिरता है, पानी क्यों नहीं? अस (3); प्याज़ काटते ही आँसू क्यों आते हैं? असली Science # (3); माइक्रोवेव वाला खाना रेडियोएक्टिव? Myth vs Fact #S (2)
+
+## 2026-11-30: 3 subs, 1767 views, 32 public Shorts
+
+High-speed automotive and physical safety engineering content, such as electronic parking brakes and car airbags, generated the highest view counts and retention on the channel. Conversely, administrative news updates like Census 2027 self-enumeration and low-stakes kitchen science flopped completely due to a total lack of urgency. Moving forward, the channel will focus strictly on high-tension mechanical secrets, life-saving hardware features, and everyday urban tech mechanics presented through sharp Roman Hinglish hooks.
+
+Targets: Reach 50 subscribers and average 500 views per Short by Day 30, scale to 200 subscribers and 1,500 views per Short by Day 60, and target 500 subscribers with 3,500 views per Short by Day 90.
+
+Best: 🚗 100 km/h par Brake Fail! Electronic Parking Brak (370); 🚗 300 km/h ki speed! Car airbag accident mein kais (212); 🏧 1 sec me 10 note! ATM me sound fake speaker ki h (205)
+
+Weakest: Incognito Mode का सच! क्या सच में सब छुप जाता है?  (3); प्याज़ काटते ही आँसू क्यों आते हैं? असली Science # (3); माइक्रोवेव वाला खाना रेडियोएक्टिव? Myth vs Fact #S (2)
