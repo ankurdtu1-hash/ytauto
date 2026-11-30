@@ -34,3 +34,13 @@ Targets: Reach 25 subscribers and 15,000 views in 30 days, 150 subscribers and 7
 Best: 🦅 390 km/h ki speed! Ye hai duniya ka sabse tez sh (1018); ⚡ 600 Volt ka jatka dene wali machhli! Ye kaise ho (989); Crow Secrets: Kauwa Shakal Yaad Rakhta Hai? #Short (828)
 
 Weakest: 🎯 2 metre door se shikar! Yeh machhli hai ya snipe (256); 🪼 Ye 4 mm ka jeev kabhi nahi marta? Immortal Jelly (194); 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (0)
+
+## 2026-11-30: 6 subs, 4979 views, 11 public Shorts
+
+Dramatic animal tricks like the Titihari bird's fake injury and shock stats like 390 km/h speed generated your highest view counts and engagement. Long-winded scientific introductions, physics explanations, and slow anatomical setups flopped completely with near-zero views. To grow, immediately kick off videos with dramatic animal behaviors or rapid numerical hooks within the first 1.5 seconds. Clean Hinglish titles featuring numbers and strong curiosity triggers will drive steady retention towards channel growth.
+
+Targets: Reach 50 subscribers and 15,000 total Shorts views in 30 days, 200 subscribers and 60,000 views in 60 days, and 500 subscribers with 150,000 views in 90 days.
+
+Best: 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1240); 🦅 390 km/h ki speed! Ye hai duniya ka sabse tez sh (1019); ⚡ 600 Volt ka jatka dene wali machhli! Ye kaise ho (993)
+
+Weakest: 🐸 -18°C mein jam kar patthar, phir zinda! Ye kaise (17); 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (0)
