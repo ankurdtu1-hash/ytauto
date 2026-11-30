@@ -34,3 +34,13 @@ Targets: Reach 50 subscribers and 15,000 total Shorts views in 30 days, 150 subs
 Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1451); Maggi ka asli sach! #Shorts (1058); 🥤 1977 Me Coca-Cola Kyu Bhagi Aur Thums Up Kaise B (305)
 
 Weakest: 🧴 Vicco ne Govt par Case kyu kiya? 40% Tax Bachaya (59); 💵 200 Arab Mein 1 Bread? Unlimited Note Kyu Nahi C (40); 🥤 1977 Me Coca-Cola Kyu Bhagi? Thums Up Kaise Bani (4)
+
+## 2026-11-30: 2 subs, 3659 views, 12 public Shorts
+
+Videos featuring iconic Indian consumer brands like Parle-G and Pulse Candy significantly outperform abstract financial theories or dry legal news. Successful Shorts use strong numerical hooks in the first 2 seconds, while flops suffer from slow, essay-like pacing or overly technical explanations. Going forward, the channel will focus on high-nostalgia brand origin stories and 'zero-ad' marketing hacks, ensuring every script maintains a high-energy, fast-paced narrative that loops back to the start.
+
+Targets: Reach 50 subscribers and 15,000 total Shorts views in 30 days, 150 subscribers and 45,000 total views in 60 days, and 350 subscribers and 100,000 total views in 90 days.
+
+Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1465); Maggi ka asli sach! #Shorts (1060); 🥤 1977 Me Coca-Cola Kyu Bhagi Aur Thums Up Kaise B (446)
+
+Weakest: 🧼 ₹3.50 Ke Powder Ne Surf Excel Ko Kaise Haraya? 😱 (25); 💧 ₹4 Lakh me khareedi ₹7000 Crore ki Bisleri? 😱 #S (3); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (2)
