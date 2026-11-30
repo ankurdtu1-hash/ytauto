@@ -44,3 +44,13 @@ Targets: Reach 50 subscribers and 2,000 views in 30 days, 200 subscribers and 8,
 Best: 🗿 70 Ton Ka Khamba Hawa Mein Kyun Latakta Hai? 😱 # (221); Bhutan mein traffic signal kyun nahi hai? #Shorts (111); 🗿 1600 Saal Se Khula Khada Loha, Phir Bhi Zang Kyu (93)
 
 Weakest: 🧲 52 Ton Ka Magnet! Jahazon ko kheenchta tha ye ma (16); 🌊 2000 Saal Purana Dam! Bina Cement Ke Aaj Bhi Cha (2); 🗿 80 Ton Ka Patthar 216 Feet Upar Kaise Pahunacha? (1)
+
+## 2026-11-30: 0 subs, 660 views, 12 public Shorts
+
+Videos leading with immediate physical paradoxes and extreme measurements achieved up to 66 percent watched time, proving that instant numerical hooks captivate viewers best. Content featuring filler intros like 'aaj is complete guide mein' or slow background stories failed completely due to early retention drop-off. Anchoring historical wonders to everyday objects like currency notes generated solid engagement triggers. Scaling future Shorts requires removing meta commentary, cutting scripts down to under 40 seconds, and ensuring a seamless narrative loop back to the first line.
+
+Targets: Reach 35 subscribers and 1,500 total views in 30 days, 100 subscribers and 4,500 views in 60 days, and 250 subscribers with 10,000 views in 90 days.
+
+Best: 🗿 70 Ton Ka Khamba Hawa Mein Kyun Latakta Hai? 😱 # (225); Bhutan mein traffic signal kyun nahi hai? #Shorts (111); 🗿 1600 Saal Se Khula Khada Loha, Phir Bhi Zang Kyu (93)
+
+Weakest: 🧲 52 Ton Ka Magnet! Konark Temple Ka Secret Kya Ha (6); 🌊 2000 Saal Purana Dam! Bina Cement Ke Aaj Bhi Cha (2); 🗿 80 Ton Ka Patthar 216 Feet Upar Kaise Pahunacha? (1)
