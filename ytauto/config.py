@@ -134,16 +134,18 @@ SUBTITLE_FONT = os.getenv("SUBTITLE_FONT", "Noto Sans Devanagari")
 FPS = 30
 
 # Per-format settings. Hindi narration runs at roughly 130-150 words per minute.
-# Each channel posts a long (7-8 min) video instead of its Short on these days (Mon=0 ... Sun=6), India time.
-LONG_DAYS = {int(d) for d in os.getenv("LONG_DAYS", "2,6").split(",") if d.strip()}
+# Days (Mon=0 ... Sun=6, India time) a channel posts a long (7-8 min) video instead of its Short. Off by default:
+# the 12 long videos of 29 Nov-2 Dec got 0-8 views each while Shorts got 100-1,300 (channels this small get no
+# browse traffic for long videos). Turn back on (e.g. LONG_DAYS=6) once a channel has ~1,000 subscribers.
+LONG_DAYS = {int(d) for d in os.getenv("LONG_DAYS", "").split(",") if d.strip()}
 
 FORMATS = {
     "short": {
         "width": 1080,
         "height": 1920,
         "orientation": "portrait",
-        "words": "125 to 145 words — never more than 155 (about 55-65 seconds)",
-        "scenes": "12 to 15",
+        "words": "75 to 90 words — never more than 95 (about 32-40 seconds)",
+        "scenes": "9 to 12",
         "scene_rule": "Each scene is ONE short spoken sentence (max ~12 words) so the picture changes every 2-4 seconds.",
         "font_size": 96,
         "words_per_caption": 3,

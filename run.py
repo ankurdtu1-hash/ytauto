@@ -89,7 +89,7 @@ def make_video(kind, do_upload=True, script_only=False):
     log.info("AI illustrations made for %d of %d scenes", sum(1 for c in ai if c), len(scenes))
     for start in range(0, len(scenes), 20):  # Claude looks at the previews, 20 scenes per request
         shortlists[start:start + 20] = picker.choose(scenes[start:start + 20], shortlists[start:start + 20])
-    offset = 0.0
+    offset, last_visual = 0.0, None
     for i, scene in enumerate(script["scenes"]):
         log.info("Scene %d/%d", i + 1, len(script["scenes"]))
         mp3 = workdir / f"voice_{i:03d}.mp3"
@@ -99,11 +99,27 @@ def make_video(kind, do_upload=True, script_only=False):
         # Open on moving footage: in the Shorts feed a still title card looks like an ad and gets swiped away
         # (Trending views fell ~6x in the days the Shorts opened on the still cover). Videos first for scene 0.
         preferred = sorted(shortlists[i], key=lambda c: c["kind"] != "video") if i == 0 else shortlists[i]
-        raw, is_photo, fit = pick_visual(preferred, scene["footage_queries"], workdir / f"raw_{i:03d}",
-                                         fmt, used_ids, credits)
         scene_videos.append(workdir / f"scene_{i:03d}.mp4")
         scene_audios.append(workdir / f"voice_{i:03d}.wav")
-        render.scene_video(raw, scene_videos[-1], length, fmt, is_photo, fit)
+        for attempt in range(3):  # a clip that renders with black frames is swapped (black fails the final check)
+            try:
+                raw, is_photo, fit = pick_visual(preferred, scene["footage_queries"], workdir / f"raw_{i:03d}_{attempt}",
+                                                 fmt, used_ids, credits)
+            except RuntimeError as e:
+                log.warning("%s; using an AI illustration or the previous picture instead", e)
+                art = footage.ai_image(scene.get("image_prompt"), workdir / f"ai_fallback_{i:03d}.jpg")
+                if art:
+                    raw, is_photo, fit = art["path"], True, bool(art.get("fit"))
+                elif last_visual:
+                    raw, is_photo, fit = last_visual
+                else:
+                    raise
+            render.scene_video(raw, scene_videos[-1], length, fmt, is_photo, fit)
+            if render.black_seconds(scene_videos[-1]) < 0.3:
+                break
+            log.info("Scene %d has black frames; trying another visual", i + 1)
+            preferred = [c for c in preferred if str(c.get("path")) != str(raw)]
+        last_visual = (raw, is_photo, fit)
         render.scene_audio(mp3, scene_audios[-1], length)
 
         events += render.captions(words, scene["narration"], offset, length, fmt["words_per_caption"])
@@ -166,9 +182,23 @@ def main():
     parser.add_argument("--daily-limit", type=int, default=0, help="skip if this channel already uploaded this many today")
     parser.add_argument("--ahead-hours", type=float, default=0,
                         help="skip unless the next free publish slot is within this many hours")
+    parser.add_argument("--max-videos", type=int, default=1,
+                        help="with --ahead-hours: make up to this many videos while free slots are due")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    kind = args.kind
+    for n in range(max(1, args.max_videos) if args.ahead_hours else 1):
+        args.kind = kind
+        if args.ahead_hours and not history.slot_due(args.ahead_hours):
+            log.info("Next publish slots are already filled; nothing to make now")
+            return
+        if n:
+            log.info("Another slot is due soon: making video %d of up to %d", n + 1, args.max_videos)
+        _make_one(args)
+
+
+def _make_one(args):
     if args.kind == "auto":
         slot = history.next_slot()
         day = (datetime.strptime(slot, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) if slot

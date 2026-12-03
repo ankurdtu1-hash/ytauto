@@ -43,6 +43,13 @@ def _mean_luma(path, at):
     return float(m.group(1)) if m else None
 
 
+def black_seconds(path):
+    """Seconds of near-black picture in a rendered clip (the final quality check rejects over 1 s)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-vf", "blackdetect=d=0.2:pix_th=0.08",
+                        "-an", "-f", "null", "-"], capture_output=True, text=True)
+    return sum(float(m) for m in re.findall(r"black_duration:([\d.]+)", r.stderr))
+
+
 def looks_ok(path, is_photo):
     """Reject near-black or blown-out white visuals (fade-ins, light flashes, dark intros)."""
     try:

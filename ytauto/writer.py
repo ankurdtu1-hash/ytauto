@@ -1,5 +1,6 @@
 """Turn a research brief into a Hindi script plus YouTube metadata."""
 import logging
+import re
 
 from . import config, history, llm
 
@@ -73,8 +74,11 @@ def write_script(kind, video_format, brief):
     fmt = config.FORMATS[kind]
     if kind == "short":
         structure = (
-            "Scene 1 is the hook: a curiosity question or a surprising claim (max 10 words). Middle scenes deliver "
-            "fast facts with an open loop and ONE twist the viewer does not expect. Last scene: the payoff, ending "
+            "Scene 1 is the hook and decides everything (most viewers swipe within 2 seconds): max 8 words, the "
+            "single most shocking number or claim of the video, said straight away, no build-up, no 'kya aap "
+            "jaante hain'. Its footage query is the most dramatic moving shot of the subject. Middle scenes deliver "
+            "fast facts with an open loop and ONE twist the viewer does not expect. Cut every word that does not add "
+            "a new fact: the whole Short must be watched to the end. Last scene: the payoff, ending "
             "with a half-sentence that flows straight back into scene 1's first words, so when the Short replays it "
             "sounds like one continuous sentence (viewers rewatch without noticing). Put a one-line question that "
             "makes people comment as the FIRST line of the description instead. No 'like and subscribe'."
@@ -132,16 +136,27 @@ Metadata rules (optimise click-through rate):
   No text, letters, numbers, brand logos, flags or religious symbols anywhere, including on clothing."""
     effort = "low" if kind == "short" else "medium"
     script = llm.structured(prompt, SCHEMA, system=SYSTEM, effort=effort)
-    for _ in range(2):  # hard check: never the same topic twice
+    rejected = []
+    for _ in range(3):  # hard check: never the same topic twice
         repeat = history.similar_title(script["title"])
         if not repeat:
             break
         log.warning("Topic repeats a past video (%s); asking for a different topic", repeat)
-        script = llm.structured(prompt + f"\n\nIMPORTANT: \"{script['title']}\" repeats the past video \"{repeat}\". "
-                                "Choose a completely different topic.", SCHEMA, system=SYSTEM, effort=effort)
+        rejected.append(f'"{script["title"]}" (repeats "{repeat}")')
+        script = llm.structured(prompt + "\n\nIMPORTANT: these topics were already covered, so choose a completely "
+                                "different subject (a different place, animal, brand, person or machine):\n"
+                                + "\n".join(rejected), SCHEMA, system=SYSTEM, effort=effort)
     else:
         if history.similar_title(script["title"]):
             raise RuntimeError("Could not find a topic that is not a repeat; skipping today rather than duplicating")
+    if re.search(r"[ऀ-ॿ]", script["title"]):  # the channel's titles are Hinglish in Roman letters
+        log.warning("Title is in Devanagari; asking for a Roman-letter title")
+        fixed = llm.structured(f"Rewrite this YouTube title in Hinglish using Roman (English) letters only, keeping "
+                               f"the emoji, numbers and meaning, 45-75 characters: {script['title']}",
+                               {"type": "object", "properties": {"title": {"type": "string"}}, "required": ["title"],
+                                "additionalProperties": False}, effort="low")
+        if fixed.get("title") and not re.search(r"[ऀ-ॿ]", fixed["title"]):
+            script["title"] = fixed["title"]
     words = sum(len(s["narration"].split()) for s in script["scenes"])
     if words < MIN_WORDS[kind]:
         log.warning("Script has only %d words; asking for a longer one", words)
@@ -152,4 +167,4 @@ Metadata rules (optimise click-through rate):
     return script
 
 
-MIN_WORDS = {"short": 110, "long": 800}
+MIN_WORDS = {"short": 65, "long": 800}
