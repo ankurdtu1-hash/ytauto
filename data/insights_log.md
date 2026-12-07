@@ -78,3 +78,13 @@ Targets: Reach 25 subscribers and average 300 views per Short by Day 30, grow to
 Best: 🚗 100 km/h par Brake Fail! Electronic Parking Brak (371); 🚗 300 km/h ki speed! Car airbag accident mein kais (212); 🏧 1 sec me 10 note! ATM me sound fake speaker ki h (205)
 
 Weakest: Incognito Mode का सच! क्या सच में सब छुप जाता है?  (3); प्याज़ काटते ही आँसू क्यों आते हैं? असली Science # (3); माइक्रोवेव वाला खाना रेडियोएक्टिव? Myth vs Fact #S (2)
+
+## 2026-12-07: 3 subs, 2395 views, 39 public Shorts
+
+High-stakes transport mechanics and physical safety devices ( car brakes, airplane lightning protection, and ATM hardware secrets) continue to drive the channel's highest view counts and retention rates. Conversely, administrative tutorials like the Census 2027 guide and dry software topics flopped completely due to zero physical stakes. Competitor analysis demonstrates immense audience appetite for extreme industrial engineering mysteries such as high-voltage train cables, transformer oil cooling, and deep-sea submarine mechanics. Moving forward, the channel will strictly double down on high-tension mechanical breakdowns, survival technology, and hidden hardware secrets using urgent Roman Hinglish hooks.
+
+Targets: Reach 20 subscribers and an average of 250 views per Short by Day 30, grow to 60 subscribers and 500 views per Short by Day 60, and reach 150 subscribers with 900 views per Short by Day 90.
+
+Best: 🚗 100 km/h par Brake Fail! Electronic Parking Brak (373); ⚡ 10 Lakh Volt Bijli! Plane ka fuel tank kyu nahi  (240); 🚗 300 km/h ki speed! Car airbag accident mein kais (212)
+
+Weakest: Incognito Mode का सच! क्या सच में सब छुप जाता है?  (3); प्याज़ काटते ही आँसू क्यों आते हैं? असली Science # (3); माइक्रोवेव वाला खाना रेडियोएक्टिव? Myth vs Fact #S (2)
