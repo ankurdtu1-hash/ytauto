@@ -54,3 +54,13 @@ Targets: Reach 30 subscribers and 10,000 total Shorts views in 30 days, 100 subs
 Best: 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1248); 🦅 390 km/h ki speed! Ye hai duniya ka sabse tez sh (1019); ⚡ 600 Volt ka jatka dene wali machhli! Ye kaise ho (993)
 
 Weakest: 🐸 -18°C mein jam kar patthar, phir zinda! Ye kaise (17); 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (0)
+
+## 2026-12-07: 14 subs, 8729 views, 19 public Shorts
+
+Single-animal behavioral stories like Titihari's fake injury stunt performed best, proving viewers prefer immediate high-stakes drama over textbook physics explanations. Videos starting with abstract scientific preambles or unfocused comparative formats flopped completely with near-zero views. Moving forward, hook viewers in the first 1.5 seconds with visual animal stunts or shocking stats while completely removing educational setups. Ending every narration on a seamless loop back to the opening line will drive higher completion rates and channel subscriptions.
+
+Targets: Reach 40 subscribers and 20,000 total Shorts views in 30 days, 120 subscribers and 55,000 views in 60 days, and 300 subscribers with 120,000 views in 90 days.
+
+Best: 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1353); 🐘 30 KM Door Ki Awaaz Pairo Se Sunta Hai Hathi? 😱  (1159); 🦎 100 साल का मगरमच्छ! क्या ये कभी बूढ़ा नहीं होता? (1050)
+
+Weakest: 🌊 1 Second Mein 20 Litre Slime! Samundar Ka Sabse  (1); 🐦 Titihari vs Kauwa: Kaun hai jungle ka sabse bada (1); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (0)
