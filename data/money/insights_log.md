@@ -54,3 +54,13 @@ Targets: Reach 40 subscribers and 12,000 total Shorts views in 30 days, 120 subs
 Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1465); Maggi ka asli sach! #Shorts (1060); 🥤 1977 Me Coca-Cola Kyu Bhagi Aur Thums Up Kaise B (447)
 
 Weakest: 🧼 ₹3.50 Ke Powder Ne Surf Excel Ko Kaise Haraya? 😱 (25); 💧 ₹4 Lakh me khareedi ₹7000 Crore ki Bisleri? 😱 #S (12); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (2)
+
+## 2026-12-07: 2 subs, 5734 views, 17 public Shorts
+
+Iconic household Indian brand stories featuring big financial figures and direct corporate rivalries consistently drive the highest view counts and viewer retention. Script flops suffered from long-winded explanations and preachy retail breakdowns that lacked immediate emotional stakes or strong visual hooks. Moving forward, scripts must stay strictly under 40 seconds, open immediately with high-contrast numbers or famous brand names, and maintain rapid pacing.
+
+Targets: Reach 20 subscribers and 15,000 total Shorts views in 30 days, 60 subscribers and 40,000 total views in 60 days, and 150 subscribers and 90,000 total views in 90 days.
+
+Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1467); 🚗 ₹1 Lakh Ki Car Flop Kyu Hui? Asli Sach 😱 #Shorts (1182); Maggi ka asli sach! #Shorts (1060)
+
+Weakest: 🥔 ₹4000 Cr Empire: Bina TV Ads Ke Lay's Ko Kaise H (31); 🥤 Bina Ads ke Paper Boat ₹200 Crore Brand kaise ba (22); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (3)
