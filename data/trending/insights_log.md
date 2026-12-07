@@ -78,3 +78,13 @@ Targets: Reach 35 subscribers and 12,000 total views within 30 days, 80 subscrib
 Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1318); हार्दिक अब पंजाब में! IPL 2027 का सबसे बड़ा ट्रेड  (893); टीम इंडिया दो हिस्सों में! IND vs NZ चौथे वनडे से  (893)
 
 Weakest: 🇨🇦 13 Vote Ki Haar Se 30 CRORE Ka Jackpot! 😱 #Shor (9); 🏏 GAMBHIR UNDER FIRE! BCCI Ki 3 Badi Khabrein 😱 #S (6); 🏏 KANE WILLIAMSON Naye Head Coach! Sab Dang 😱 #Sho (1)
+
+## 2026-12-07: 15 subs, 7792 views, 36 public Shorts
+
+High-octane Indian cricket record breakdowns, global sports GOAT milestones like Ronaldo, and big-budget Hindi movie/OTT announcements delivered the channel's strongest views and retention. Flops consistently stemmed from abstract astronomy updates like NASA meteor showers, vague coaching rumors in foreign domestic leagues, and low-urgency financial updates. To accelerate growth, every Short must center on a widely recognized superstar or breaking viral event, starting with an immediate numeric high-stakes hook in Roman Hinglish titles and seamless audio loops.
+
+Targets: Reach 40 subscribers and 14,000 overall channel views within 30 days, 100 subscribers and 32,000 views within 60 days, and 220 subscribers with 70,000 views within 90 days.
+
+Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1318); हार्दिक अब पंजाब में! IPL 2027 का सबसे बड़ा ट्रेड  (893); टीम इंडिया दो हिस्सों में! IND vs NZ चौथे वनडे से  (893)
+
+Weakest: 🏏 GAMBHIR UNDER FIRE! BCCI Ki 3 Badi Khabrein 😱 #S (6); 🌌 2026 Ka Sabse Bada Meteor Shower! NASA Ki 3 Badi (3); 🏏 KANE WILLIAMSON Naye Head Coach! Sab Dang 😱 #Sho (1)
