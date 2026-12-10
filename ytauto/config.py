@@ -154,8 +154,8 @@ FORMATS = {
         "width": 1080,
         "height": 1920,
         "orientation": "portrait",
-        "words": "75 to 90 words — never more than 95 (about 32-40 seconds)",
-        "scenes": "9 to 12",
+        "words": "105 to 125 words — never more than 130 (about 32-38 seconds; the narrator speaks ~3.4 words a second)",
+        "scenes": "10 to 13",
         "scene_rule": "Each scene is ONE short spoken sentence (max ~12 words) so the picture changes every 2-4 seconds.",
         "font_size": 96,
         "words_per_caption": 3,
@@ -175,12 +175,12 @@ FORMATS = {
 
 # Test (10 Dec 2026): the fastest-growing Hindi fact channels post 2-2.5 min "kaise bana?" build stories.
 # Channels with short_length "long" make 90-120 s Shorts; the rest stay ~35 s. Compare watch time after 2 weeks.
-SHORT_MIN_WORDS = 65
+SHORT_MIN_WORDS = 90
 if _profile.get("short_length") == "long":
     FORMATS["short"].update({
-        "words": "200 to 260 words — never more than 280 (about 90-120 seconds)",
-        "scenes": "20 to 28",
+        "words": "320 to 380 words — never more than 400 (about 95-115 seconds)",
+        "scenes": "26 to 32",
         "scene_rule": ("Each scene is ONE spoken sentence (max ~14 words) so the picture changes every 3-5 seconds. "
                        "Tell it step by step, each step ending with a reason to see the next one."),
     })
-    SHORT_MIN_WORDS = 170
+    SHORT_MIN_WORDS = 280
