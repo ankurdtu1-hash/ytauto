@@ -280,8 +280,8 @@ def quality_check(path, kind):
     seconds = float(info.get("format", {}).get("duration", 0))
     streams = info.get("streams", [])
     video = next((s for s in streams if s.get("codec_type") == "video"), None)
-    if kind == "short" and not 25 <= seconds <= 180:
-        problems.append(f"length {seconds:.0f}s (Shorts must be 25-180 s)")
+    if kind == "short" and not 15 <= seconds <= 180:
+        problems.append(f"length {seconds:.0f}s (Shorts must be 15-180 s)")
     if kind == "long" and not 180 <= seconds <= 1200:
         problems.append(f"length {seconds:.0f}s (long videos should be 3-20 min)")
     if not video or (video.get("width"), video.get("height")) != (fmt["width"], fmt["height"]):

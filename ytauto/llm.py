@@ -151,10 +151,15 @@ def structured(prompt, schema, system=None, effort="medium"):
     Tries free Gemini first; falls back to Claude (paid) if Gemini is missing or fails.
     """
     if GEMINI_KEY:
-        try:
-            return _gemini_structured(prompt, schema, system)
-        except RuntimeError as e:
-            log.warning("%s; using Claude instead", e)
+        for attempt in range(3):  # Gemini's free tier is often overloaded (503) for a few minutes: wait it out
+            try:
+                return _gemini_structured(prompt, schema, system)
+            except RuntimeError as e:
+                if attempt == 2:
+                    log.warning("%s; using Claude instead", e)
+                else:
+                    log.warning("%s; trying Gemini again in 2 minutes", e)
+                    time.sleep(120)
     kwargs = {"output_config": {"effort": effort, "format": {"type": "json_schema", "schema": schema}}}
     if system:
         kwargs["system"] = system
