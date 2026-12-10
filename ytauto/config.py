@@ -16,7 +16,9 @@ PROFILES = {
         "topic_mode": "evergreen",
         "data_dir": "data",
         "publish_slots": "12:30",  # IST time the daily Short goes public
-        "angle": "Lead with how giant machines and mega engineering work (excavators, JCBs, bulldozers, cranes, "
+        "angle": "Best format (top Hindi channels, Dec 2026): 'X kaise bana?' step-by-step build stories of mega "
+                 "projects (pillar inside a flowing river, tunnel under a river, Kolkata underwater metro, giant ships, "
+                 "dams), each step a new picture. Also lead with how giant machines and mega engineering work (excavators, JCBs, bulldozers, cranes, "
                  "tunnel borers, bullet trains, ships, dams, bridges, factories, rockets) and with everyday "
                  "gadgets Indians use (phones, chargers, SIMs, UPI): both get the most views. Show the real "
                  "machine in action and explain it with huge numbers.",
@@ -40,7 +42,9 @@ PROFILES = {
         "name": "Cricket Ki Kahaniyan",
         "niche": "cricket history, records, rules and legendary moments explained in Hindi: Indian legends, "
                  "World Cups, IPL history, strange rules and unbreakable records",
-        "angle": "Indian players and India's matches first (Sachin, Dhoni, Kohli, Rohit, Bumrah, World Cups, IPL). "
+        "angle": "True life stories win most: a star's childhood struggle, rejection or comeback told like a mini film "
+                 "with one record or number as the payoff (e.g. a famous player's childhood story). "
+                 "Indian players and India's matches first (Sachin, Dhoni, Kohli, Rohit, Bumrah, World Cups, IPL). "
                  "Hook with a star's name plus a record or number. Only records you are certain of; no live scores.",
         "voice": "hi-IN-MadhurNeural",
         "narrator": "male, young adult, high pitch",
@@ -55,7 +59,9 @@ PROFILES = {
     "animals": {
         "name": "Janwar Ki Duniya",
         "niche": "amazing animal, bird, insect and ocean-life facts in Hindi, from Indian wildlife to the deep sea",
-        "angle": "Shocking abilities, records and 'why does it do that' questions; animals Indians know first "
+        "angle": "Real animal behaviour told as a short story with an emotional payoff (a mother protecting her "
+                 "babies, a clever trick to survive, an unlikely friendship), plus shocking abilities and "
+                 "'why does it do that' questions; animals Indians know first "
                  "(tiger, cobra, elephant, crow, cat, dog, cow, peacock), then exotic ones. No animal fights, "
                  "'X vs Y' battles, attacks, kills or blood: YouTube limits violent animal content.",
         "voice": "hi-IN-SwaraNeural",
@@ -71,7 +77,8 @@ PROFILES = {
         "name": "Ajab Gajab Duniya",
         "niche": "strange places, countries, cities, world wonders and geography facts in Hindi, including "
                  "unbelievable places in India",
-        "angle": "One unbelievable place or country fact per Short: weird laws, record-breaking places, hidden "
+        "angle": "Strongest: 'kaise bana?' build stories of famous structures and strange true places. "
+                 "One unbelievable place or country fact per Short: weird laws, record-breaking places, hidden "
                  "villages, natural wonders. Mix India and the world. No politics, borders or conflicts.",
         "voice": "hi-IN-MadhurNeural",
         "narrator": "male, middle-aged, moderate pitch",
@@ -86,7 +93,8 @@ PROFILES = {
         "name": "Paisa Gyaan",
         "niche": "how money, business and famous brands work, explained in Hindi: brand origin stories, how "
                  "companies earn, how banks, UPI, cards and taxes work, money history and big business facts",
-        "angle": "Brand stories Indians know (Parle-G, Amul, Tata, Zomato, Maggi, Jio) and how everyday money "
+        "angle": "Tell it as a rags-to-riches story with a struggle, a smart move and a big number at the end "
+                 "('kabad se lakhon ka business' style). Brand stories Indians know (Parle-G, Amul, Tata, Zomato, Maggi, Jio) and how everyday money "
                  "things work. Education only: never investment, loan or tax advice, never tips to buy or sell, "
                  "no current prices or rates.",
         "voice": "hi-IN-MadhurNeural",

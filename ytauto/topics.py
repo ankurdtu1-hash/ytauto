@@ -19,6 +19,8 @@ TRENDS_RSS = "https://trends.google.com/trending/rss?geo=IN"
 # Rotating formats keep videos from looking templated (YouTube's "inauthentic content" rule).
 FORMATS = {
     "short": [
+        "how it was built or made, step by step (e.g. a bridge pillar inside a flowing river)",
+        "a true story told like a mini film: struggle, turning point, payoff",
         "one surprising fact explained",
         "myth vs fact",
         "3 quick facts",
