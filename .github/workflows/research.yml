@@ -1,0 +1,40 @@
+name: research
+
+# Read-only competitor study: the most-viewed Shorts in each channel's niche, how long they are, the
+# channels behind them and their cover frames (artifact). Ideas only, never copies.
+on:
+  workflow_dispatch:
+
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {profile: trending, token: YOUTUBE_TOKEN_JSON_TRENDING}
+          - {profile: main, token: YOUTUBE_TOKEN_JSON}
+          - {profile: cricket, token: YOUTUBE_TOKEN_JSON_CRICKET}
+          - {profile: animals, token: YOUTUBE_TOKEN_JSON_ANIMALS}
+          - {profile: places, token: YOUTUBE_TOKEN_JSON_PLACES}
+          - {profile: money, token: YOUTUBE_TOKEN_JSON_MONEY}
+    env:
+      CHANNEL_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - env:
+          TOKEN: ${{ secrets[matrix.token] }}
+        run: |
+          printf '%s' "$TOKEN" > t.json
+          python tools/research.py t.json
+          rm -f t.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-${{ matrix.profile }}
+          path: research/
+          retention-days: 7
