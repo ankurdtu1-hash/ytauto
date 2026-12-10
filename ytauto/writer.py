@@ -72,6 +72,7 @@ VISUALS = """- footage_queries: 3 English stock-footage searches for THIS senten
 
 def write_script(kind, video_format, brief):
     fmt = config.FORMATS[kind]
+    min_words = config.SHORT_MIN_WORDS if kind == "short" else MIN_WORDS[kind]
     if kind == "short":
         structure = (
             "Scene 1 is the hook and decides everything (most viewers swipe within 2 seconds): max 8 words, the "
@@ -120,13 +121,14 @@ Metadata rules (optimise click-through rate):
   broader niche phrases), in Hindi, Hinglish and English; together under 450 characters.
 - hashtags: 10-15 hashtags starting with #, the first three the most important (YouTube shows them above the
   title), specific to the video and the niche,{' and include #Shorts' if kind == 'short' else ''}.
-- thumbnail_text: the big words on the cover, 2-4 Hinglish words in Roman letters (max 22 characters) that make people tap:
-  a shocking number, a bold claim or a question that teases the payoff without giving it away,
-  e.g. "21 Chhakke!", "Ye Sach Hai?", "AI ne kar dikhaya". Never Devanagari. Honest: it must match what the video says.
-- cover_tagline: the attractive hook line on a yellow ribbon at the bottom of the cover: 3-6 Hinglish words
-  in Roman letters, emotional and curious, ending in "!" or "?", that makes people NEED to watch and does not
-  repeat thumbnail_text, e.g. "Sach jaan ke hil jaoge!", "Ye kisi ne socha bhi nahi tha!",
-  "Aapke phone mein bhi hai ye?". Never Devanagari. Honest: no promise the video does not keep.
+- thumbnail_text: the big headline shown on the video's first frame, in Hindi (Devanagari), 2-5 words (max 24
+  characters), like the top Hindi channels: a shocking number, a bold claim or a "kaise?" question that teases the
+  payoff without giving it away, e.g. "नदी के नीचे मेट्रो!", "बहते पानी में पिलर कैसे बना?!", "21 छक्के!".
+  English words people use stay in Devanagari spelling (मेट्रो, ट्रेन). Honest: it must match what the video says.
+- cover_tagline: the attractive hook line on a yellow ribbon at the bottom of the cover: 3-6 Hindi words in
+  Devanagari, emotional and curious, ending in "!" or "?", that makes people NEED to watch and does not
+  repeat thumbnail_text, e.g. "सच जानकर हिल जाओगे!", "ये किसी ने सोचा भी नहीं था!". Honest: no promise the
+  video does not keep. (Only the YouTube title stays in Roman letters.)
 - cover_prompt: one English sentence (max 40 words) for an AI image generator: the scroll-stopping cover
   image of this video. One big, clear subject filling the frame, close-up, dramatic lighting, bold
   saturated colours, strong contrast, a sense of drama or wonder; a generic person with a strong
@@ -158,7 +160,7 @@ Metadata rules (optimise click-through rate):
         if fixed.get("title") and not re.search(r"[ऀ-ॿ]", fixed["title"]):
             script["title"] = fixed["title"]
     words = sum(len(s["narration"].split()) for s in script["scenes"])
-    if words < MIN_WORDS[kind]:
+    if words < min_words:
         log.warning("Script has only %d words; asking for a longer one", words)
         longer = llm.structured(prompt + f"\n\nIMPORTANT: your last draft had only {words} words of narration. "
                                 f"Write {fmt['words']}, in {fmt['scenes']} scenes.", SCHEMA, system=SYSTEM, effort=effort)

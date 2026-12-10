@@ -23,6 +23,7 @@ PROFILES = {
                  "gadgets Indians use (phones, chargers, SIMs, UPI): both get the most views. Show the real "
                  "machine in action and explain it with huge numbers.",
         "art_style": "clean glossy 3D render, soft studio lighting, vivid blue and orange colours, high detail",
+        "short_length": "long",  # 2-week test from 10 Dec 2026: 90-120 s build stories (compare watch time)
         "seeds": ["mobile facts hindi", "tech facts hindi", "science facts hindi"],  # YouTube searches for competitor research
     },
     "trending": {
@@ -87,6 +88,7 @@ PROFILES = {
         "publish_slots": "14:00",
         "category": "19",
         "art_style": "breathtaking cinematic travel illustration, golden hour light, epic wide view, vivid colours",
+        "short_length": "long",  # 2-week test from 10 Dec 2026: 90-120 s build stories (compare watch time)
         "seeds": ["amazing facts hindi", "duniya ki ajeeb jagah", "country facts hindi"],  # YouTube searches for competitor research
     },
     "money": {
@@ -170,3 +172,15 @@ FORMATS = {
         "words_per_caption": 6,
     },
 }
+
+# Test (10 Dec 2026): the fastest-growing Hindi fact channels post 2-2.5 min "kaise bana?" build stories.
+# Channels with short_length "long" make 90-120 s Shorts; the rest stay ~35 s. Compare watch time after 2 weeks.
+SHORT_MIN_WORDS = 65
+if _profile.get("short_length") == "long":
+    FORMATS["short"].update({
+        "words": "200 to 260 words — never more than 280 (about 90-120 seconds)",
+        "scenes": "20 to 28",
+        "scene_rule": ("Each scene is ONE spoken sentence (max ~14 words) so the picture changes every 3-5 seconds. "
+                       "Tell it step by step, each step ending with a reason to see the next one."),
+    })
+    SHORT_MIN_WORDS = 170

@@ -124,7 +124,7 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets[matrix.token] }}
           UPLOAD_PRIVACY: ${{ vars.UPLOAD_PRIVACY || 'private' }}
           PUBLISH_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.channel != 'due' && inputs.publish_now }}
-          AI_PER_VIDEO: "4"   # 6 Shorts a day share Cloudflare's free image allowance
+          AI_PER_VIDEO: ${{ (matrix.profile == 'main' || matrix.profile == 'places') && '10' || '5' }}   # Cloudflare's free allowance is ~130 images a day; build-story channels need more steps drawn
         run: |
           printf '%s' "$YOUTUBE_TOKEN_JSON" > token.json
           flag=""
