@@ -51,7 +51,10 @@ def similar_title(title, n=120):
 def _figures(title):
     import re
     t = title.lower().replace(",", "")
-    return {f"{n} {u}" for n, u in re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]+)", t)
+    same = {"cr": "crore", "l": "lakh", "lac": "lakh", "k": "hazar", "thousand": "hazar", "kms": "km", "mtr": "metre",
+            "meter": "metre", "m": "metre", "sec": "second", "seconds": "second", "saal": "year", "years": "year",
+            "ton": "tonne", "tons": "tonne"}  # "₹4000 Cr" and "₹4000 Crore" are the same figure
+    return {f"{n} {same.get(u, u)}" for n, u in re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]+)", t)
             if u not in STOP and not (n.isdigit() and int(n) <= 10)}
 
 
