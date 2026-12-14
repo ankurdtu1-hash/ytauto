@@ -64,3 +64,13 @@ Targets: Reach 50 subscribers and 15,000 cumulative views in 30 days, 120 subscr
 Best: 🏆 362 Runs & Cancer! Yuvraj Singh World Cup Miracl (1433); 🏏 1992 Mein Sachin Ke Sath Ye Kya Hua? 😱 #Shorts (1334); 🏏 16 Stitches ke baad 24 wickets! Shami ki ye haar (1007)
 
 Weakest: 🏏 5 Penalty Runs Rule: Helmet Se 5 Extra Run Kyu M (9); 🏏 16 Saal Mein Bleeding Nose Par 57 Runs! Sachin S (3); 🏏 8 Ball Mein 28 Runs! Virat Kohli Ka MCG Miracle  (1)
+
+## 2026-12-14: 18 subs, 11691 views, 25 public Shorts
+
+High-octane emotional grit, impossible match comebacks, and astonishing youth records (Yuvraj Singh, Rinku Singh, Vaibhav Sooryavanshi) drive 1,000+ views and 50-65% retention. Catastrophic flops (under 10 views) occurred when scripts were weighed down by meta-intros like 'aaj ki is video mein hum jaanenge' and dry, clinical physics or reaction-time mathematics. Moving forward, the narration must jump straight into high-stakes drama within the first two words, abandoning scientific lectures in favor of human sacrifice and thrilling ball-by-ball tension.
+
+Targets: Target reaching 60 subscribers and 25,000 views in 30 days, 150 subscribers and 65,000 views in 60 days, and 350 subscribers with 140,000 views in 90 days.
+
+Best: 🏆 362 Runs & Cancer! Yuvraj Singh World Cup Miracl (1435); 🏏 1992 Mein Sachin Ke Sath Ye Kya Hua? 😱 #Shorts (1335); 💥 5 Ball Mein 5 Sixes! Rinku Singh Unbelievable Re (1216)
+
+Weakest: 🏏 5 Penalty Runs Rule: Helmet Se 5 Extra Run Kyu M (9); 🏏 16 Saal Mein Bleeding Nose Par 57 Runs! Sachin S (4); 🏏 8 Ball Mein 28 Runs! Virat Kohli Ka MCG Miracle  (2)
