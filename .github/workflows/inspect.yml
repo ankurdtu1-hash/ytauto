@@ -21,6 +21,7 @@ jobs:
       - env:
           T: ${{ secrets.YOUTUBE_TOKEN_JSON_TRENDING }}
           IDS: ${{ inputs.ids }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           printf '%s' "$T" > t.json
           python tools/inspect_video.py t.json $IDS

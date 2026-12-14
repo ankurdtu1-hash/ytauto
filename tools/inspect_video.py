@@ -35,3 +35,32 @@ for vid in sys.argv[2:]:
     for i in recent.get("items", []):
         print(f"  {i['snippet']['publishedAt'][:16]}  {i['snippet']['title'][:90]}")
     print()
+
+# Gemini can watch a public YouTube video: a summary of what it teaches (free tier; ideas only, never copies).
+import os  # noqa: E402
+import requests  # noqa: E402
+
+KEY = os.getenv("GEMINI_API_KEY", "").strip()
+ASK = """Watch this video fully. Report, in English, detailed and concrete:
+1. What the video is about and who is speaking (channel type).
+2. Every growth tip or strategy it gives (numbered), with any numbers, examples, tools and settings it mentions.
+3. What it says about YouTube Shorts specifically: hooks, length, retention, posting, titles, thumbnails, SEO,
+   algorithm, monetization, faceless/AI channels.
+4. Anything it warns against.
+Do not invent anything that is not in the video."""
+for vid in sys.argv[2:] if KEY else []:
+    for model in ("gemini-3.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"):
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": KEY}, timeout=600,
+                              json={"contents": [{"parts": [{"file_data": {"file_uri": f"https://www.youtube.com/watch?v={vid}"}},
+                                                            {"text": ASK}]}]})
+            if r.status_code != 200:
+                print(f"gemini {model}: HTTP {r.status_code} {r.text[:200]}")
+                continue
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            print(f"=== WHAT THE VIDEO {vid} SAYS (Gemini {model}) ===\n"
+                  + "".join(p.get("text", "") for p in parts if not p.get("thought")))
+            break
+        except Exception as e:
+            print(f"gemini {model}: {str(e)[:200]}")
