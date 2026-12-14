@@ -1,14 +1,14 @@
 name: stats
 
-# Read-only: subscriber, view, like and comment counts for both channels.
+# Reports (read-only): stats, decay. playlist: one-time backfill of every Short into the channel's series playlist.
 on:
   workflow_dispatch:
     inputs:
       report:
-        description: "stats, or decay (daily views of each Short: does a new post take views from the last one?)"
+        description: "stats | decay (daily views per Short) | playlist (add old Shorts to the series playlist)"
         default: stats
         type: choice
-        options: [stats, decay]
+        options: [stats, decay, playlist]
 
 jobs:
   stats:

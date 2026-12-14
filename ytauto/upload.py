@@ -17,11 +17,30 @@ SCOPES = [
 
 
 def _youtube():
-    creds = Credentials.from_authorized_user_file(str(config.TOKEN_FILE), SCOPES)
+    creds = Credentials.from_authorized_user_file(str(config.TOKEN_FILE))  # every scope the login granted
     if not creds.valid:
         creds.refresh(Request())
         config.TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def series_playlist(youtube, channel_title):
+    """Id of the channel's public "all Shorts" playlist, created on first use (50 API units once)."""
+    name = f"{channel_title} | Saare Shorts"
+    for p in youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
+        if p["snippet"]["title"] == name:
+            return p["id"]
+    body = {"snippet": {"title": name, "description": f"{channel_title} ke saare Shorts, ek jagah.",
+                        "defaultLanguage": "hi"},
+            "status": {"privacyStatus": "public"}}
+    return youtube.playlists().insert(part="snippet,status", body=body).execute()["id"]
+
+
+def add_to_series(youtube, channel_title, video_id, playlist_id=None):
+    playlist_id = playlist_id or series_playlist(youtube, channel_title)
+    youtube.playlistItems().insert(part="snippet", body={"snippet": {
+        "playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
+    log.info("Added to the series playlist")
 
 
 def upload(video_path, script, kind, thumbnail_path=None, publish_at=None):
@@ -73,6 +92,11 @@ def upload(video_path, script, kind, thumbnail_path=None, publish_at=None):
     while response is None:
         _, response = request.next_chunk()
     video_id = response["id"]
+
+    try:  # a playlist chip on the Short gives viewers a path to the channel's other Shorts
+        add_to_series(youtube, title, video_id)
+    except Exception as e:  # e.g. an old login without the youtube.force-ssl permission: the video is up, keep going
+        log.warning("Not added to the series playlist (%s)", str(e)[:200])
 
     if thumbnail_path:
         try:
