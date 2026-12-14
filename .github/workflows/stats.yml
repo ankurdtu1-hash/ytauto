@@ -3,6 +3,12 @@ name: stats
 # Read-only: subscriber, view, like and comment counts for both channels.
 on:
   workflow_dispatch:
+    inputs:
+      report:
+        description: "stats, or decay (daily views of each Short: does a new post take views from the last one?)"
+        default: stats
+        type: choice
+        options: [stats, decay]
 
 jobs:
   stats:
@@ -23,5 +29,5 @@ jobs:
           T6: ${{ secrets.YOUTUBE_TOKEN_JSON_MONEY }}
         run: |
           files=""; for n in 1 2 3 4 5 6; do v="T$n"; if [ -n "${!v}" ]; then printf '%s' "${!v}" > t$n.json; files="$files t$n.json"; fi; done
-          python tools/stats.py $files
+          python tools/${{ inputs.report || 'stats' }}.py $files
           rm -f t?.json
