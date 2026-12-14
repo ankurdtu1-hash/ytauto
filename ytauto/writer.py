@@ -6,6 +6,24 @@ from . import config, history, llm
 
 log = logging.getLogger("ytauto")
 
+# Ten opening-line types for Shorts (from DecodingYT's Shorts hook skill, Dec 2026). Rotated so the channel does
+# not open every Short the same way; history records which one each Short used, for the analytics to compare.
+HOOK_TYPES = ["shock_number", "contrarian", "curiosity_gap", "fear_warning", "listicle", "scroll_interrupt",
+              "outcome", "time_sensitive", "story_moment", "what_if"]
+HOOK_HELP = """  shock_number: the biggest number first ("सौ टन का पत्थर, बिना क्रेन के!")
+  contrarian: overturns what everyone believes ("गिरगिट छुपने के लिए रंग नहीं बदलता।")
+  curiosity_gap: a question the viewer cannot answer yet ("ये पुल पानी में डूबा क्यों नहीं?")
+  fear_warning: a real risk or loss ("ये गलती की तो फ़ोन की बैटरी खत्म।")
+  listicle: a small count promised ("तीन बातें जो इस मशीन को खास बनाती हैं।")
+  scroll_interrupt: speaks to a specific viewer ("अगर आप क्रिकेट फैन हो, तो रुको।")
+  outcome: the result first, then how ("दो रुपये से दो हज़ार करोड़ तक।")
+  time_sensitive: why it matters now ("दो हज़ार छब्बीस का सबसे बड़ा रिकॉर्ड।")
+  story_moment: drops into the dramatic moment of a true story ("आखिरी गेंद, पाँच रन चाहिए थे।")
+  what_if: an imagined scenario ("अगर ये केबल टूट जाए तो?")"""
+# Phrases that make narration sound machine-written or slow (Thinkverse AI course, Dec 2026, adapted to Hindi).
+BANNED = ["दोस्तों", "आज हम बात करेंगे", "इस वीडियो में", "क्या आप जानते हैं", "तो चलिए शुरू करते हैं",
+          "आइए जानते हैं", "बने रहिए", "वीडियो को अंत तक देखें", "आपको जानकर हैरानी होगी"]
+
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -14,6 +32,7 @@ SCHEMA = {
         "description": {"type": "string"},
         "tags": {"type": "array", "items": {"type": "string"}},
         "hashtags": {"type": "array", "items": {"type": "string"}},
+        "hook_type": {"type": "string", "enum": HOOK_TYPES},
         "thumbnail_text": {"type": "string"},
         "cover_prompt": {"type": "string"},
         "cover_tagline": {"type": "string"},
@@ -31,7 +50,7 @@ SCHEMA = {
             },
         },
     },
-    "required": ["title_options", "title", "description", "tags", "hashtags", "thumbnail_text", "cover_prompt", "cover_tagline", "scenes"],
+    "required": ["title_options", "title", "description", "tags", "hashtags", "hook_type", "thumbnail_text", "cover_prompt", "cover_tagline", "scenes"],
     "additionalProperties": False,
 }
 
@@ -43,7 +62,8 @@ click-through rate (the title and thumbnail make people tap) and audience retent
 
 Retention craft you always apply:
 - Hook in the first 2 seconds: a shocking fact, a bold claim or a "what if" that opens a curiosity gap.
-- Never slow down: one idea per sentence, short punchy sentences, no filler, no greetings, no "दोस्तों आज हम".
+- Never slow down: one idea per sentence, short punchy sentences, no filler, no greetings. Never use these
+  stock phrases (they sound machine-written and make people swipe): {", ".join(BANNED)}.
 - Keep an open loop running ("लेकिन असली वजह इससे भी अजीब है...") and pay it off near the end.
 - Pattern interrupt every few sentences: a surprising number, a comparison, a direct question to the viewer.
 - End on the strongest payoff, then one short call to action.
@@ -74,9 +94,13 @@ def write_script(kind, video_format, brief):
     fmt = config.FORMATS[kind]
     min_words = config.SHORT_MIN_WORDS if kind == "short" else MIN_WORDS[kind]
     if kind == "short":
+        recent_hooks = [i.get("hook_type") for i in history.load() if i.get("kind") == kind and i.get("hook_type")][-3:]
         structure = (
-            "Scene 1 is the hook and decides everything (most viewers swipe within 2 seconds): max 8 words, the "
-            "single most shocking number or claim of the video, said straight away, no build-up, no 'kya aap "
+            "Choose the hook_type that fits this story best from these (do not reuse "
+            f"{', '.join(recent_hooks) or 'none'}, used by the last Shorts), and write scene 1 in that style:\n"
+            f"{HOOK_HELP}\n  "
+            "Scene 1 is the hook and decides everything (most viewers swipe within 2 seconds): max 8 words, built "
+            "on the most surprising part of the video, said straight away, no build-up, no 'kya aap "
             "jaante hain'. Its footage query is the most dramatic moving shot of the subject. Middle scenes deliver "
             "fast facts with an open loop and ONE twist the viewer does not expect. Cut every word that does not add "
             "a new fact: the whole Short must be watched to the end. Last scene: the payoff, ending "
@@ -125,6 +149,8 @@ Metadata rules (optimise click-through rate):
   characters), like the top Hindi channels: a shocking number, a bold claim or a "kaise?" question that teases the
   payoff without giving it away, e.g. "नदी के नीचे मेट्रो!", "बहते पानी में पिलर कैसे बना?!", "21 छक्के!".
   English words people use stay in Devanagari spelling (मेट्रो, ट्रेन). Honest: it must match what the video says.
+  It sits right next to the title, so it must ADD something the title does not say (a different number, the
+  twist, the stakes): never repeat the title's words.
 - cover_tagline: the attractive hook line on a yellow ribbon at the bottom of the cover: 3-6 Hindi words in
   Devanagari, emotional and curious, ending in "!" or "?", that makes people NEED to watch and does not
   repeat thumbnail_text, e.g. "सच जानकर हिल जाओगे!", "ये किसी ने सोचा भी नहीं था!". Honest: no promise the
