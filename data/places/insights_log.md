@@ -64,3 +64,13 @@ Targets: Reach 25 subscribers and 3,500 total views in 30 days, 75 subscribers a
 Best: 🌲 9,550 saal purana ped! Ye amar kaise ho gaya? 😱  (684); 🪞 10,000 Sq Km Bada Mirror! Zameen Par Aasman Kais (470); 🗿 70 Ton Ka Khamba Hawa Mein Kyun Latakta Hai? 😱 # (230)
 
 Weakest: 🌊 2000 Saal Purana Dam! Bina Cement Ke Aaj Bhi Cha (8); 🗿 80 Ton Ka Patthar 216 Feet Upar Kaise Pahunacha? (1); ☄️ 50,000 Saal Purani Lake Jahan Compass Fail? 😱 # (0)
+
+## 2026-12-14: 3 subs, 2328 views, 25 public Shorts
+
+Shorts featuring instant visual scale, bizarre natural anomalies, and scripts under 35 seconds generated the highest retention and view counts, reaching up to 128% watch time. Documentary-style historical explanations with textbook introductions flopped heavily, dropping below 20 views due to delayed visual gratification. Pacing must be accelerated with zero greeting or meta-commentary, leading directly into the physical paradox within the first second. Future videos must prioritize surreal landscapes and mind-bending geography secrets with smooth audio loops to drive repeat views.
+
+Targets: Reach 20 subscribers and 4,000 total views in 30 days, 60 subscribers and 12,000 views in 60 days, and 150 subscribers with 28,000 views in 90 days.
+
+Best: 🌲 9,550 saal purana ped! Ye amar kaise ho gaya? 😱  (685); 🪞 10,000 Sq Km Bada Mirror! Zameen Par Aasman Kais (470); 🗿 70 Ton Ka Khamba Hawa Mein Kyun Latakta Hai? 😱 # (230)
+
+Weakest: ☄️ 50,000 Saal Purani Lake Jahan Compass Fail? 😱 # (11); 🌊 2000 Saal Purana Dam! Bina Cement Ke Aaj Bhi Cha (10); 🗿 80 Ton Ka Patthar 216 Feet Upar Kaise Pahunacha? (1)
