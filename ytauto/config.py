@@ -9,22 +9,36 @@ load_dotenv(ROOT / ".env")
 # One codebase, several channels. CHANNEL_PROFILE picks which one this run is for.
 PROFILES = {
     "main": {
+        # Dec 2026: TechSeekho AI (4 subs after 7 weeks of tech Shorts) pivots to a day-specific devotional
+        # channel, modelled on what grows fastest in Hindi devotion: each weekday belongs to a deity.
         "name": "TechSeekho AI",
-        "niche": "Hindi facts and explainers about AI, technology, gadgets, the internet and science, "
-                 "for curious Indian viewers",
+        "names": ["TechSeekho AI"],  # add the new channel name here when it is renamed in YouTube Studio
+        "niche": "Hindu devotion for every day of the week in Hindi: the deity of the day, their stories (katha) "
+                 "from the Puranas and Ramayana/Mahabharata, the meaning of famous mantras and aartis, why each "
+                 "ritual and vrat is done, famous temples and festivals",
         "voice": "hi-IN-MadhurNeural",
         "topic_mode": "evergreen",
         "data_dir": "data",
-        "publish_slots": "12:30",  # IST time the daily Short goes public
-        "angle": "Best format (top Hindi channels, Dec 2026): 'X kaise bana?' step-by-step build stories of mega "
-                 "projects (pillar inside a flowing river, tunnel under a river, Kolkata underwater metro, giant ships, "
-                 "dams), each step a new picture. Also lead with how giant machines and mega engineering work (excavators, JCBs, bulldozers, cranes, "
-                 "tunnel borers, bullet trains, ships, dams, bridges, factories, rockets) and with everyday "
-                 "gadgets Indians use (phones, chargers, SIMs, UPI): both get the most views. Show the real "
-                 "machine in action and explain it with huge numbers.",
-        "art_style": "clean glossy 3D render, soft studio lighting, vivid blue and orange colours, high detail",
-        "short_length": "long",  # 2-week test from 10 Dec 2026: 90-120 s build stories (compare watch time)
-        "seeds": ["mobile facts hindi", "tech facts hindi", "science facts hindi"],  # YouTube searches for competitor research
+        "publish_slots": "05:30",  # devotional viewers are online at dawn, before puja
+        "devotional": True,  # day-of-week deity + festival of the day; deities may be shown in AI art
+        "angle": "Every Short is about the deity of the day it goes live (given below) or that day's festival/vrat. "
+                 "Best performers in this niche: a mini-film katha (struggle, divine turning point, blessing), "
+                 "'why is X worshipped on this day', the meaning of a famous mantra, little-known facts about the "
+                 "deity's form and symbols. Respectful and warm, like a family elder telling a story. Present beliefs "
+                 "as tradition ('मान्यता है', 'शास्त्रों के अनुसार'); never promise guaranteed results (money, cures, "
+                 "jobs), never use fear ('nahi kiya to bura hoga'), never rank or compare gods or religions, no "
+                 "politics or controversy. Only well-known stories from the scriptures: never invent one.",
+        "formats": [
+            "the story behind today's ritual: why this deity is worshipped on this day",
+            "a katha from the scriptures told like a mini film: struggle, divine turning point, blessing",
+            "the meaning of a famous mantra or aarti line by line",
+            "3 little-known facts about this deity",
+            "what this deity's form and symbols mean (vahan, weapons, colours)",
+            "the story behind a famous temple of this deity",
+        ],
+        "art_style": "traditional Indian devotional painting, divine golden glow, temple lamps, rich saffron red and "
+                     "gold colours, serene and majestic, high detail",
+        "seeds": ["bhakti shorts hindi", "bhagwan ki katha", "aaj ka din kis bhagwan ka"],
     },
     "trending": {
         "name": "Trending Kya Hai",
@@ -127,6 +141,13 @@ CF_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
 ART_STYLE = _profile["art_style"]
 
 CHANNEL_NAME = os.getenv("CHANNEL_NAME") or _profile["name"]
+CHANNEL_NAMES = [CHANNEL_NAME] + _profile.get("names", [])  # the upload safety check accepts any of these
+DEVOTIONAL = bool(_profile.get("devotional"))
+# Weekday deities (Hindu tradition): the devotional channel's video is about the deity of the day it goes live.
+DAY_DEITY = ["सोमवार: भगवान शिव (Somvar, Lord Shiva)", "मंगलवार: हनुमान जी (Mangalvar, Hanuman ji)",
+             "बुधवार: गणेश जी (Budhvar, Ganesh ji)", "गुरुवार: भगवान विष्णु और बृहस्पति देव (Guruvar, Vishnu / Brihaspati)",
+             "शुक्रवार: माँ लक्ष्मी, माँ संतोषी और माँ दुर्गा (Shukravar, the Devi)",
+             "शनिवार: शनि देव और हनुमान जी (Shanivar, Shani Dev / Hanuman ji)", "रविवार: सूर्य देव (Ravivar, Surya Dev)"]
 CHANNEL_NICHE = os.getenv("CHANNEL_NICHE") or _profile["niche"]
 
 TTS_VOICE = os.getenv("TTS_VOICE") or _profile["voice"]

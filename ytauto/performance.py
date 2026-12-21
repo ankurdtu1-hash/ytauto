@@ -49,9 +49,12 @@ def _rows():
 def _videos(kind):
     """Past videos of this kind with analytics, oldest first, each with a 0..1-ish score."""
     rows, out = _rows(), []
+    own = config.PROFILES[config.PROFILE].get("formats")  # a channel that changed niche learns only from the new videos
     cutoff = str(date.today() - timedelta(days=2))  # a Short's first 2 days are its feed test: judge after that
     for item in history.load():
         vid = item.get("video_id")
+        if own and kind == "short" and item.get("format") not in own:
+            continue
         if item.get("kind") != kind or vid not in rows or (item.get("publish_at") or item["date"])[:10] > cutoff:
             continue
         views, pct, subs = rows[vid]

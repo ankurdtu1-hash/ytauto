@@ -59,6 +59,8 @@ def google_trends_india():
 
 def pick_format(kind):
     formats = TRENDING_FORMATS if config.TOPIC_MODE == "trending" else FORMATS[kind]
+    if kind == "short" and config.PROFILES[config.PROFILE].get("formats"):
+        formats = config.PROFILES[config.PROFILE]["formats"]
     from . import performance
     choice = performance.pick_format(kind, formats)  # what actually did well on this channel, with exploration
     if choice:
@@ -196,8 +198,42 @@ def _context():
 PAID_RESEARCH = os.getenv("PAID_RESEARCH", "") == "1"  # Claude web search costs ~$0.25 a video: off by default
 
 
+def devotional_day():
+    """(date, deity line, festival note) for the day this channel's next Short goes live (India time)."""
+    from datetime import datetime, timedelta, timezone
+    slot = history.next_slot()
+    when = (datetime.strptime(slot, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) if slot
+            else datetime.now(timezone.utc)).astimezone(timezone(timedelta(hours=5, minutes=30))).date()
+    festival = llm.research(
+        f"Which Hindu festival, vrat or special tithi falls on {when:%d %B %Y} in India (for example Ekadashi, "
+        "Pradosh, Purnima, Amavasya, Sankashti Chaturthi, Masik Shivratri, a major festival)? Check a panchang. "
+        "Answer in one or two lines with the deity it is dedicated to, or just 'none' if nothing notable.",
+        paid_fallback=False) or "unknown"
+    return when, config.DAY_DEITY[when.weekday()], festival.strip()[:400]
+
+
+def devotional_brief(video_format):
+    when, deity, festival = devotional_day()
+    past = "\n".join(f"- {t}" for t in history.recent_titles()) or "(none yet)"
+    return f"""No web research for this Short. Choose ONE topic yourself, in the format "{video_format}".
+
+- This Short goes live at dawn on {when:%A, %d %B %Y}. The day belongs to {deity}.
+  Festival / vrat / tithi that day (from a web search; ignore it if unsure): {festival}
+  If there is a notable festival or vrat, make the Short about it; otherwise about the deity of the day.
+  Mention the day naturally in the opening or title (e.g. "Somvar special", "आज शनिवार है").
+- {config.PROFILES[config.PROFILE].get("angle", "")}
+- Pick a story or fact that is widely known from the scriptures and tradition, that you are certain of,
+  and that would move or surprise a devout Indian viewer. Never invent a story, a verse or a "benefit".
+- Visuals: temples, diyas, aarti, bells, flowers, rivers, sunrise and AI devotional paintings of the deity.
+- Do not repeat or closely resemble any past video:
+{past}
+- In the description's "Sources:" line, name the scripture or tradition (e.g. Shiv Puran, Ramcharitmanas)."""
+
+
 def short_brief(video_format):
     """Shorts skip paid web search: Claude picks an evergreen, well-documented fact itself."""
+    if config.DEVOTIONAL:
+        return devotional_brief(video_format)
     trends, past = _context()
     return f"""No web research for this Short. Choose ONE topic yourself, in the format "{video_format}".
 

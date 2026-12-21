@@ -88,6 +88,10 @@ VISUALS = """- footage_queries: 3 English stock-footage searches for THIS senten
 - image_prompt: one English sentence (max 35 words) describing an illustration that shows THIS sentence,
   for an AI image generator. Concrete scene, subject, setting, mood. Generic people only: never a real
   person's name or likeness, no text, letters, numbers, logos, flags or religious symbols in the image."""
+if config.DEVOTIONAL:  # the devotional channel shows the deities themselves, respectfully, as traditional art
+    VISUALS = VISUALS.replace("Generic people only", "Hindu deities may be shown as respectful traditional "
+                              "devotional art (correct form, vahan and colours); otherwise generic people only").replace(
+        "logos, flags or religious symbols in the image", "logos or flags in the image")
 
 
 def write_script(kind, video_format, brief):
@@ -165,6 +169,10 @@ Metadata rules (optimise click-through rate):
   If the video is about a real, named person, show NO person who could be mistaken for them: show the
   setting or objects instead (stadium under floodlights, cricket ball and bat, trophy, film camera, phone).
   No text, letters, numbers, brand logos, flags or religious symbols anywhere, including on clothing."""
+    if config.DEVOTIONAL:
+        prompt = prompt.replace("No text, letters, numbers, brand logos, flags or religious symbols anywhere",
+                                "The deity of the video as a majestic, respectful traditional devotional painting. "
+                                "No text, letters, numbers, brand logos or flags anywhere")
     effort = "low" if kind == "short" else "medium"
     script = llm.structured(prompt, SCHEMA, system=SYSTEM, effort=effort)
     rejected = []

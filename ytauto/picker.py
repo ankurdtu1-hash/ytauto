@@ -2,7 +2,7 @@
 import logging
 from concurrent.futures import ThreadPoolExecutor
 
-from . import footage, llm
+from . import config, footage, llm
 
 log = logging.getLogger("ytauto")
 
@@ -42,6 +42,9 @@ Rules:
 - Avoid near-duplicate visuals across neighbouring scenes.
 - If none of the options fits at all, answer option -1.
 Return one pick per scene."""
+if config.DEVOTIONAL:  # temples, diyas, aarti and respectful deity art are this channel's subject
+    INSTRUCTIONS = INSTRUCTIONS.replace("Never pick religious symbols, flags,", "Religious imagery (temples, diyas, aarti, "
+                                        "deity art) is welcome if respectful and matching the sentence. Never pick flags,")
 
 
 def choose(scenes, shortlists):
