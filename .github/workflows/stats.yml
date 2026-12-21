@@ -8,7 +8,7 @@ on:
         description: "stats | decay (daily views per Short) | playlist (add old Shorts to the series playlist)"
         default: stats
         type: choice
-        options: [stats, decay, playlist]
+        options: [stats, decay, playlist, audio_search]
 
 jobs:
   stats:
