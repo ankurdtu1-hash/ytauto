@@ -44,7 +44,11 @@ Rules:
 Return one pick per scene."""
 if config.DEVOTIONAL:  # temples, diyas, aarti and respectful deity art are this channel's subject
     INSTRUCTIONS = INSTRUCTIONS.replace("Never pick religious symbols, flags,", "Religious imagery (temples, diyas, aarti, "
-                                        "deity art) is welcome if respectful and matching the sentence. Never pick flags,")
+                                        "deity art) is welcome if respectful and matching the sentence. Never pick flags,") + (
+        "\n- Devotional channel: whenever a sentence is about a deity, the deity on screen must be THAT deity. A statue "
+        "or picture of any other deity or religion (a Buddha for Hanuman, a Shivling for Hanuman, a Ganesh for Vishnu) "
+        "is wrong: pick the AI illustration of the named deity instead. For scene 1 always prefer the AI illustration "
+        "of the deity of the video (it is the cover frame).")
 
 
 def choose(scenes, shortlists):

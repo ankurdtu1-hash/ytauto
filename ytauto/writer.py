@@ -91,7 +91,11 @@ VISUALS = """- footage_queries: 3 English stock-footage searches for THIS senten
 if config.DEVOTIONAL:  # the devotional channel shows the deities themselves, respectfully, as traditional art
     VISUALS = VISUALS.replace("Generic people only", "Hindu deities may be shown as respectful traditional "
                               "devotional art (correct form, vahan and colours); otherwise generic people only").replace(
-        "logos, flags or religious symbols in the image", "logos or flags in the image")
+        "logos, flags or religious symbols in the image", "logos or flags in the image") + (
+        "\n- Devotional channel: stock footage cannot find a specific deity, so footage_queries stay generic "
+        "(\"temple aarti diya\", \"temple bells\", \"sunrise river ghat\", \"marigold flowers\") and never name a deity; "
+        "the deity is shown by image_prompt, which must name the deity and their traditional form exactly "
+        "(e.g. \"Lord Hanuman, orange-red body, mace, devotional painting\"). Scene 1's image_prompt is always the deity.")
 
 
 def write_script(kind, video_format, brief):
