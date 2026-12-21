@@ -2,7 +2,7 @@
 import logging
 import re
 
-from . import config, history, llm
+from . import config, history, llm, performance
 
 log = logging.getLogger("ytauto")
 
@@ -95,9 +95,12 @@ def write_script(kind, video_format, brief):
     min_words = config.SHORT_MIN_WORDS if kind == "short" else MIN_WORDS[kind]
     if kind == "short":
         recent_hooks = [i.get("hook_type") for i in history.load() if i.get("kind") == kind and i.get("hook_type")][-3:]
+        best_hooks = performance.preferred_hooks(kind, HOOK_TYPES, recent_hooks)
         structure = (
             "Choose the hook_type that fits this story best from these (do not reuse "
-            f"{', '.join(recent_hooks) or 'none'}, used by the last Shorts), and write scene 1 in that style:\n"
+            f"{', '.join(recent_hooks) or 'none'}, used by the last Shorts), and write scene 1 in that style"
+            + (f" (on this channel {', '.join(best_hooks)} have worked best: prefer them when they fit)" if best_hooks else "")
+            + ":\n"
             f"{HOOK_HELP}\n  "
             "Scene 1 is the hook and decides everything (most viewers swipe within 2 seconds): max 8 words, built "
             "on the most surprising part of the video, said straight away, no build-up, no 'kya aap "

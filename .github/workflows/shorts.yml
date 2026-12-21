@@ -54,7 +54,7 @@ jobs:
             has="HAS_$p"
             if [ "${!has}" != "true" ]; then echo "$p: no YouTube token yet"; continue; fi
             if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.channel }}" = "due" ]; then
-              hours=36; [ "$p" = trending ] && hours=20   # GitHub's hourly schedule can skip a whole day
+              hours=36; [ "$p" = trending ] && hours=5   # news goes stale: make it ~5 h before its slot (GitHub's hourly schedule can skip hours, 36 h for evergreen)
               out=$(CHANNEL_PROFILE=$p GITHUB_OUTPUT=/dev/null python tools/due.py $hours); echo "$p: $out"
               case "$out" in *True) list="$list $p" ;; esac
             elif [ "${{ inputs.channel }}" = "$p" ]; then
@@ -133,7 +133,7 @@ jobs:
           fi
           auto=""
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.channel }}" = "due" ]; then
-            auto="--ahead-hours $( [ "${{ matrix.profile }}" = trending ] && echo 20 || echo 36 ) --max-videos 2"
+            auto="--ahead-hours $( [ "${{ matrix.profile }}" = trending ] && echo 5 || echo 36 ) --max-videos 2"
           fi
           python run.py ${{ inputs.kind || 'auto' }} $flag $auto
           rm -f token.json

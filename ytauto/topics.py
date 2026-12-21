@@ -59,6 +59,10 @@ def google_trends_india():
 
 def pick_format(kind):
     formats = TRENDING_FORMATS if config.TOPIC_MODE == "trending" else FORMATS[kind]
+    from . import performance
+    choice = performance.pick_format(kind, formats)  # what actually did well on this channel, with exploration
+    if choice:
+        return choice
     recent = history.recent_formats(kind, n=3)
     choices = [f for f in formats if f not in recent] or formats
     return random.choice(choices)

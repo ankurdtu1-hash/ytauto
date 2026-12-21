@@ -7,7 +7,7 @@ import re
 import shutil
 from datetime import datetime, timezone
 
-from ytauto import config, footage, history, llm, picker, render, topics, upload, voice, writer
+from ytauto import config, footage, history, llm, performance, picker, render, topics, upload, voice, writer
 
 log = logging.getLogger("ytauto")
 
@@ -56,6 +56,7 @@ def make_video(kind, do_upload=True, script_only=False):
         log.info("Researching a long-video topic (format: %s)", video_format)
         brief = topics.research_topic(kind, video_format)
     brief += topics.insights_block()
+    brief += performance.winners_block(kind)
 
     log.info("Writing script")
     script = writer.write_script(kind, video_format, brief)
