@@ -74,3 +74,13 @@ Targets: Reach 50 subscribers and 25,000 total views in 30 days, 150 subscribers
 Best: 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1354); 🪵 1400 G-Force! Kathphodwa ped par sar mare toh ky (1301); 🦅 10,000 KM Bina Par Hilaye Flight! Ye Kaise Ho Sa (1300)
 
 Weakest: 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🐦 Titihari vs Kauwa: Kaun hai jungle ka sabse bada (2); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (1)
+
+## 2026-12-21: 19 subs, 16998 views, 31 public Shorts
+
+Videos focusing on a single animal's survival struggle, parental sacrifice, or extreme biological capability performed best. Conversely, comparative 'versus' scripts and scientific, physics-heavy introductions caused immediate viewer drop-off. To scale, all videos must start with a high-stakes action hook within the first 1.5 seconds, eliminating all academic preambles. Prioritize emotional narratives where an animal overcomes a physical or environmental challenge.
+
+Targets: Reach 50 subscribers and 25,000 total views in 30 days, 150 subscribers and 65,000 total views in 60 days, and 400 subscribers with 140,000 total views in 90 days.
+
+Best: 🪹 120 Din Band Diwar Mein! Hornbill Pakshi Ka Sacr (1419); 🦅 10,000 KM Bina Par Hilaye Flight! Ye Kaise Ho Sa (1400); 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1354)
+
+Weakest: 🐦 Titihari vs Kauwa: Kaun hai jungle ka sabse bada (3); 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (2)
