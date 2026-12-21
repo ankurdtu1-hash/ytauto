@@ -74,3 +74,13 @@ Targets: Reach 25 subscribers and 15,000 total Shorts views in 30 days, 75 subsc
 Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1470); 🚗 ₹1 Lakh Ki Car Flop Kyu Hui? Asli Sach 😱 #Shorts (1183); Maggi ka asli sach! #Shorts (1060)
 
 Weakest: 💧 ₹4 Lakh me khareedi ₹7000 Crore ki Bisleri? 😱 #S (39); 📲 UPI 24 Ghante Band Ho Gaya To Kya Hoga? 😱 #Short (14); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (3)
+
+## 2026-12-21: 11 subs, 10982 views, 31 public Shorts
+
+Success comes from tight, high-stakes narratives that frame famous Indian brand growth through specific, shocking numerical contrasts within the first two seconds. Flops occur when scripts drift into complex retail math, hypothetical scenarios, or lose the brand protagonist, which causes viewer drop-off. Changes include anchoring every video on a 'David vs Goliath' or 'Hidden Mechanical Secret' theme and ensuring narration is strictly paced under 40 seconds.
+
+Targets: Reach 50 subscribers and 20,000 views in 30 days, 150 subscribers and 50,000 views in 60 days, and 400 subscribers and 120,000 total views in 90 days.
+
+Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1473); 🚗 ₹1 Lakh Ki Car Flop Kyu Hui? Asli Sach 😱 #Shorts (1183); Maggi ka asli sach! #Shorts (1060)
+
+Weakest: 💧 ₹4 Lakh me khareedi ₹7000 Crore ki Bisleri? 😱 #S (39); 📲 UPI 24 Ghante Band Ho Gaya To Kya Hoga? 😱 #Short (14); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (3)
