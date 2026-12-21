@@ -34,10 +34,23 @@ def _words(title):
     return {w for w in re.findall(r"[a-z0-9]+|[ऀ-ॿ]+", title.lower().replace("-", "")) if w not in STOP and len(w) > 1}
 
 
+def _all_channels(n):
+    """This channel's recent videos plus every other channel's: two of our channels posting the same story looks
+    mass-produced (three channels made a "pillar in deep water" Short in Dec 2026)."""
+    items = load()[-n:]
+    for f in sorted(config.ROOT.joinpath("data").glob("**/history.json")):
+        if f.resolve() != HISTORY_FILE.resolve():
+            try:
+                items += json.loads(f.read_text(encoding="utf-8"))[-n:]
+            except (OSError, ValueError):
+                pass
+    return items
+
+
 def similar_title(title, n=120):
     """The past title this one repeats (most key words shared), or None. The model sometimes ignores the list."""
     new = _words(title)
-    for item in reversed(load()[-n:]):
+    for item in reversed(_all_channels(n)):
         old = _words(item["title"])
         if not (new and old):
             continue

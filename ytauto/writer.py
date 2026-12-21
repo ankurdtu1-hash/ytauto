@@ -147,7 +147,7 @@ Metadata rules (optimise click-through rate):
   title), specific to the video and the niche,{' and include #Shorts' if kind == 'short' else ''}.
 - thumbnail_text: the big headline shown on the video's first frame, in Hindi (Devanagari), 2-5 words (max 24
   characters), like the top Hindi channels: a shocking number, a bold claim or a "kaise?" question that teases the
-  payoff without giving it away, e.g. "नदी के नीचे मेट्रो!", "बहते पानी में पिलर कैसे बना?!", "21 छक्के!".
+  payoff without giving it away, e.g. "21 छक्के!", "ज़हर से बचा कैसे?", "दो रुपये से करोड़ों तक!".
   English words people use stay in Devanagari spelling (मेट्रो, ट्रेन). Honest: it must match what the video says.
   It sits right next to the title, so it must ADD something the title does not say (a different number, the
   twist, the stakes): never repeat the title's words.
