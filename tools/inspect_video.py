@@ -13,6 +13,22 @@ creds = Credentials.from_authorized_user_file(sys.argv[1])
 if not creds.valid:
     creds.refresh(Request())
 yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+# "@handle" = a whole channel: study its 2 most-viewed videos and its latest one.
+args = []
+for a in sys.argv[2:]:
+    if not a.startswith("@"):
+        args.append(a)
+        continue
+    ch = yt.channels().list(part="id,snippet", forHandle=a).execute().get("items", [])
+    if not ch:
+        print(f"channel {a} not found")
+        continue
+    cid = ch[0]["id"]
+    print(f"CHANNEL {a}: {ch[0]['snippet']['title']}\n{ch[0]['snippet'].get('description', '')[:600]}\n")
+    top = yt.search().list(part="id", channelId=cid, order="viewCount", type="video", maxResults=2).execute()
+    new = yt.search().list(part="id", channelId=cid, order="date", type="video", maxResults=1).execute()
+    args += [i["id"]["videoId"] for i in top.get("items", []) + new.get("items", [])]
+sys.argv[2:] = list(dict.fromkeys(args))
 for vid in sys.argv[2:]:
     v = yt.videos().list(part="snippet,statistics,contentDetails", id=vid).execute()["items"][0]
     sn, st = v["snippet"], v["statistics"]
