@@ -224,6 +224,10 @@ def devotional_brief(video_format):
 - {config.PROFILES[config.PROFILE].get("angle", "")}
 - Pick a story or fact that is widely known from the scriptures and tradition, that you are certain of,
   and that would move or surprise a devout Indian viewer. Never invent a story, a verse or a "benefit".
+- Be specific: name the exact temple (with its town), the exact katha and its scripture, or the exact mantra.
+  Every sentence must add a concrete fact or story beat; no filler like "इतिहास कहता है", "वैज्ञानिक हैरान हैं",
+  "पूरा सच जानकर दंग रह जाएंगे". The title's claim must be literally true and explained in the script (never
+  "this temple floats on water" for a temple that does not). No "scientists are amazed" or mystery-bait claims.
 - Visuals: temples, diyas, aarti, bells, flowers, rivers, sunrise and AI devotional paintings of the deity.
 - Do not repeat or closely resemble any past video:
 {past}
