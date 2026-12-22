@@ -11,8 +11,8 @@ PROFILES = {
     "main": {
         # Dec 2026: TechSeekho AI (4 subs after 7 weeks of tech Shorts) pivots to a day-specific devotional
         # channel, modelled on what grows fastest in Hindi devotion: each weekday belongs to a deity.
-        "name": "TechSeekho AI",
-        "names": ["TechSeekho AI"],  # add the new channel name here when it is renamed in YouTube Studio
+        "name": "Devotional Archana",
+        "names": ["TechSeekho AI"],  # earlier name (renamed in YouTube Studio, 22 Dec 2026)
         "niche": "Hindu devotion for every day of the week in Hindi: the deity of the day, their stories (katha) "
                  "from the Puranas and Ramayana/Mahabharata, the meaning of famous mantras and aartis, why each "
                  "ritual and vrat is done, famous temples and festivals",
