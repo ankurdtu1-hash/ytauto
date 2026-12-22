@@ -284,6 +284,8 @@ def quality_check(path, kind):
         problems.append(f"length {seconds:.0f}s (Shorts must be 15-180 s)")
     if kind == "long" and not 180 <= seconds <= 1200:
         problems.append(f"length {seconds:.0f}s (long videos should be 3-20 min)")
+    if kind == "jaap" and not 300 <= seconds <= 5400:
+        problems.append(f"length {seconds:.0f}s (jaap videos should be 5-90 min)")
     if not video or (video.get("width"), video.get("height")) != (fmt["width"], fmt["height"]):
         problems.append(f"picture size {video and (video.get('width'), video.get('height'))}")
     if not any(s.get("codec_type") == "audio" for s in streams):
@@ -300,7 +302,7 @@ def quality_check(path, kind):
     mean = re.search(r"mean_volume: (-?[\d.]+) dB", log_text)
     if black > 1.0:
         problems.append(f"{black:.1f}s of black screen")
-    if frozen > 4.0:
+    if frozen > 4.0 and kind != "jaap":  # a jaap is meant to be calm: paintings drift very slowly
         problems.append(f"{frozen:.1f}s of frozen picture")
     if not mean or float(mean.group(1)) < -35:
         problems.append(f"sound too quiet ({mean.group(1) if mean else '?'} dB)")

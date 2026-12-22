@@ -24,20 +24,25 @@ def _youtube():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def series_playlist(youtube, channel_title):
-    """Id of the channel's public "all Shorts" playlist, created on first use (50 API units once)."""
-    name = f"{channel_title} | Saare Shorts"
+SERIES = {"short": ("Saare Shorts", "ke saare Shorts, ek jagah."),
+          "jaap": ("Mantra Jaap 108 Baar", ": har din ke devta ka mantra jaap, ek jagah.")}
+
+
+def series_playlist(youtube, channel_title, kind="short"):
+    """Id of the channel's public playlist for this kind of video, created on first use (50 API units once)."""
+    series, blurb = SERIES[kind]
+    name = f"{channel_title} | {series}"
     for p in youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
         if p["snippet"]["title"] == name:
             return p["id"]
-    body = {"snippet": {"title": name, "description": f"{channel_title} ke saare Shorts, ek jagah.",
+    body = {"snippet": {"title": name, "description": f"{channel_title} {blurb}",
                         "defaultLanguage": "hi"},
             "status": {"privacyStatus": "public"}}
     return youtube.playlists().insert(part="snippet,status", body=body).execute()["id"]
 
 
-def add_to_series(youtube, channel_title, video_id, playlist_id=None):
-    playlist_id = playlist_id or series_playlist(youtube, channel_title)
+def add_to_series(youtube, channel_title, video_id, playlist_id=None, kind="short"):
+    playlist_id = playlist_id or series_playlist(youtube, channel_title, kind)
     youtube.playlistItems().insert(part="snippet", body={"snippet": {
         "playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}}).execute()
     log.info("Added to the series playlist")
@@ -94,7 +99,8 @@ def upload(video_path, script, kind, thumbnail_path=None, publish_at=None):
     video_id = response["id"]
 
     try:  # a playlist chip on the Short gives viewers a path to the channel's other Shorts
-        add_to_series(youtube, title, video_id)
+        if kind in SERIES:
+            add_to_series(youtube, title, video_id, kind=kind)
     except Exception as e:  # e.g. an old login without the youtube.force-ssl permission: the video is up, keep going
         log.warning("Not added to the series playlist (%s)", str(e)[:200])
 

@@ -232,11 +232,11 @@ AI_STEPS = int(os.getenv("AI_STEPS", "4"))
 AI_PER_VIDEO = int(os.getenv("AI_PER_VIDEO", "5"))
 
 
-def ai_image(prompt, out_path):
+def ai_image(prompt, out_path, shape="Vertical composition with the subject centred"):
     """Free AI illustration from Cloudflare Workers AI (FLUX.1 schnell, Apache 2.0). Candidate dict or None."""
     if not (config.CF_ACCOUNT_ID and config.CF_API_TOKEN) or not prompt or "cloudflare" in _disabled:
         return None
-    full = (f"{prompt}. Style: {config.ART_STYLE}. Vertical composition with the subject centred. "
+    full = (f"{prompt}. Style: {config.ART_STYLE}. {shape}. "
             "No text, no letters, no logos, no watermark.")
     try:
         r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{config.CF_ACCOUNT_ID}"

@@ -113,3 +113,24 @@ def speak(text, out_path):
     if not out_path.exists() or out_path.stat().st_size < 2000:
         raise RuntimeError(f"no usable audio for: {text[:60]}")
     return words
+
+
+def chant(text, out_path, speed=0.85):
+    """One calm, slower recitation of a mantra (no word timings). OmniVoice is a little different on every take,
+    so several takes in turn sound like a person chanting rather than one clip on repeat."""
+    if ENGINE == "omnivoice":
+        try:
+            import soundfile as sf
+            model, prompt = _load_omni()
+            audio = model.generate(text=text, voice_clone_prompt=prompt, speed=speed, num_step=max(OMNI_STEPS, 24))[0]
+            if len(audio) >= 24000 * 0.8:
+                sf.write(str(out_path), audio, 24000, format="WAV")
+                return out_path
+            log.warning("OmniVoice chant too short (%.2f s)", len(audio) / 24000)
+        except Exception as e:
+            log.warning("OmniVoice chant failed (%s); using edge-tts", e)
+
+    async def _edge():
+        await edge_tts.Communicate(text, config.TTS_VOICE, rate="-15%").save(str(out_path))
+    asyncio.run(_edge())
+    return out_path

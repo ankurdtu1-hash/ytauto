@@ -20,6 +20,7 @@ PROFILES = {
         "topic_mode": "evergreen",
         "data_dir": "data",
         "publish_slots": "05:30",  # devotional viewers are online at dawn, before puja
+        "jaap_slots": "05:00",  # the daily long mantra-jaap video (ytauto/jaap.py)
         "devotional": True,  # day-of-week deity + festival of the day; deities may be shown in AI art
         "angle": "Every Short is about the deity of the day it goes live (given below) or that day's festival/vrat. "
                  "Best performers in this niche: a mini-film katha (struggle, divine turning point, blessing), "
@@ -143,6 +144,7 @@ ART_STYLE = _profile["art_style"]
 CHANNEL_NAME = os.getenv("CHANNEL_NAME") or _profile["name"]
 CHANNEL_NAMES = [CHANNEL_NAME] + _profile.get("names", [])  # the upload safety check accepts any of these
 DEVOTIONAL = bool(_profile.get("devotional"))
+JAAP_SLOTS = [s.strip() for s in _profile.get("jaap_slots", "").split(",") if s.strip()]
 # Weekday deities (Hindu tradition): the devotional channel's video is about the deity of the day it goes live.
 DAY_DEITY = ["सोमवार: भगवान शिव (Somvar, Lord Shiva)", "मंगलवार: हनुमान जी (Mangalvar, Hanuman ji)",
              "बुधवार: गणेश जी (Budhvar, Ganesh ji)", "गुरुवार: भगवान विष्णु और बृहस्पति देव (Guruvar, Vishnu / Brihaspati)",
@@ -192,6 +194,7 @@ FORMATS = {
         "font_size": 58,
         "words_per_caption": 6,
     },
+    "jaap": {"width": 1920, "height": 1080},  # long mantra-jaap videos (ytauto/jaap.py)
 }
 
 # Test (10 Dec 2026): the fastest-growing Hindi fact channels post 2-2.5 min "kaise bana?" build stories.
