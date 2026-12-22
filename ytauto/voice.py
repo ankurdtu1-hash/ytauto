@@ -115,7 +115,7 @@ def speak(text, out_path):
     return words
 
 
-def chant(text, out_path, speed=0.85):
+def chant(text, out_path, speed=0.75):
     """One calm, slower recitation of a mantra (no word timings). OmniVoice is a little different on every take,
     so several takes in turn sound like a person chanting rather than one clip on repeat."""
     if ENGINE == "omnivoice":

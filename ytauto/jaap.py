@@ -217,7 +217,11 @@ def _load(path):
 
 
 def _chant_text(deva):
-    return deva.replace("ॐ", "ओम्").replace("ऽ", "").replace("॥", "।").replace("\n", " ").strip()
+    text = deva.replace("ॐ", "ओम्").replace("ऽ", "").replace("॥", "।").replace("\n", " ").strip()
+    words = text.rstrip("।").split()
+    if len(words) <= 6:  # a short mantra is chanted, not said: a slow, separate breath on every word
+        return ", ".join(words) + "।"
+    return text
 
 
 def _takes(mantra, workdir, n=6):
@@ -241,17 +245,62 @@ def _takes(mantra, workdir, n=6):
 
 # ---------- pictures ----------
 
+ART_DIR = config.ROOT / "assets" / "deity"  # vetted paintings we made, reused when the free image quota is used up
+VET_SCHEMA = {"type": "object", "properties": {"ok": {"type": "array", "items": {"type": "boolean"}}},
+              "required": ["ok"], "additionalProperties": False}
+
+
+def _vet(paths, mantra):
+    """Keep only paintings that clearly and respectfully show the right deity, with no distorted body or face."""
+    import base64
+    content = [{"type": "text", "text": (
+        f"These are paintings for a Hindu devotional video about {mantra['deity']} ({ICON[mantra['icon']]}). For each "
+        f"image in order answer ok=true only if it clearly shows {mantra['deity']} with the right form (not another "
+        "deity or religion), respectfully, with no distorted face, no extra or missing limbs beyond the deity's "
+        "traditional arms, no garbled text or letters, and nothing scary or inappropriate.")}]
+    for k, p in enumerate(paths):
+        small = p.with_name(p.stem + "_s.jpg")
+        _run(["-i", str(p), "-vf", "scale=384:-2", "-q:v", "4", str(small)])
+        content += [{"type": "text", "text": f"Image {k}:"},
+                    {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                 "data": base64.b64encode(small.read_bytes()).decode()}}]
+        small.unlink()
+    try:
+        ok = llm.structured(content, VET_SCHEMA, effort="low")["ok"]
+    except Exception as e:
+        log.warning("Painting check failed (%s); keeping all", e)
+        return paths
+    keep = [p for p, good in zip(paths, ok) if good]
+    log.info("Painting check: %d of %d look right", len(keep), len(paths))
+    return keep
+
+
 def _paintings(mantra, workdir):
-    paths = []
+    made = []
     for k, scene in enumerate(SCENES):
         p = workdir / f"art_{k}.jpg"
         art = footage.ai_image(scene.format(icon=ICON[mantra["icon"]]), p,
                                shape="Square composition, the deity centred with the whole head and crown in view")
         if art and render.looks_ok(p, True):
-            paths.append(p)
+            made.append(p)
+    paths = _vet(made, mantra) if made else []
+    cache = ART_DIR / mantra["icon"]
+    cache.mkdir(parents=True, exist_ok=True)
+    stamp = workdir.name[:13]
+    for p in paths:  # keep the newest 24 vetted paintings per deity
+        (cache / f"{stamp}_{p.name}").write_bytes(p.read_bytes())
+    for old in sorted(cache.glob("*.jpg"))[:-24]:
+        old.unlink()
+    if len(paths) < 4:  # top up from earlier days, newest first
+        extra = [c for c in sorted(cache.glob("*.jpg"), reverse=True) if not c.name.startswith(stamp)]
+        paths += extra[: 6 - len(paths)]
+    if not paths and TEST_RUN:  # a no-upload test can still check sound, length and layout
+        p = workdir / "art_placeholder.jpg"
+        _run(["-f", "lavfi", "-i", "gradients=s=1024x1024:c0=0xff9933:c1=0x8b1a1a:n=2", "-frames:v", "1", str(p)])
+        paths = [p]
     if not paths:
-        raise RuntimeError("no deity painting could be made (Cloudflare quota?)")
-    log.info("Deity paintings: %d", len(paths))
+        raise RuntimeError("no deity painting: free image quota used up and no earlier paintings of this deity")
+    log.info("Deity paintings: %d new, %d in use", len(made), len(paths))
     return paths
 
 
@@ -359,9 +408,14 @@ Dialogue: 1,0:00:00.00,0:00:10.00,Name,,0,0,0,,{{\\pos(300,540)}}{render._clean(
 
 # ---------- the video ----------
 
+TEST_RUN = False
+
+
 def make(do_upload=True):
     import numpy as np
     import soundfile as sf
+    global TEST_RUN
+    TEST_RUN = not do_upload
 
     slot = next_slot()
     weekday = slot.astimezone(IST).weekday()
@@ -371,6 +425,7 @@ def make(do_upload=True):
     workdir = config.OUTPUT_DIR / f"{datetime.now():%Y%m%d-%H%M}_jaap_{mantra['id']}"
     workdir.mkdir(parents=True, exist_ok=True)
 
+    images = _paintings(mantra, workdir)  # first: cheap, and without paintings there is no video
     text = llm.structured(
         f"Tomorrow's long video on our channel ({day_hi}, {day_en}) is a jaap of this mantra of {mantra['deity']}, "
         f"recited 108 times:\n{mantra['deva']}\n\nWrite:\n- intro: the spoken opening before the jaap, 5-7 short "
@@ -432,7 +487,6 @@ def make(do_upload=True):
     sf.write(str(workdir / "audio.wav"), mix, SR)
 
     # --- picture ---
-    images = _paintings(mantra, workdir)
     loop = _picture_loop(images, workdir)
     top = f"{day_hi} विशेष  •  {mantra['short']}"
     _ass(workdir / "jaap.ass", top, captions, mantra, reps, 108, jaap_from, jaap_to)

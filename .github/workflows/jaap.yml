@@ -4,7 +4,7 @@ name: jaap
 # the next day's dawn slot (config jaap_slots). The second run is a backup if the first failed or was skipped.
 on:
   schedule:
-    - cron: "40 9 * * *"    # 15:10 IST
+    - cron: "40 0 * * *"    # 06:10 IST, just after the free image quota resets (00:00 UTC), for the next dawn
     - cron: "40 20 * * *"   # 02:10 IST backup
   workflow_dispatch:
     inputs:
@@ -61,7 +61,7 @@ jobs:
           flag=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" = "false" ]; then flag="--no-upload"; fi
           auto=""
-          if [ "${{ github.event_name }}" = "schedule" ]; then auto="--ahead-hours 20"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then auto="--ahead-hours 26"; fi
           python -m ytauto.jaap $flag $auto
           rm -f token.json
 
@@ -84,6 +84,6 @@ jobs:
         run: |
           git config user.name "ytauto-bot"
           git config user.email "ytauto-bot@users.noreply.github.com"
-          git add data/
+          git add data/ assets/deity/
           git diff --cached --quiet || git commit -m "history: jaap video"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
