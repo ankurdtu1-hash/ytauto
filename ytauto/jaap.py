@@ -12,6 +12,7 @@ import logging
 import math
 import re
 import subprocess
+import time
 from datetime import datetime, timedelta, timezone
 
 from . import config, footage, llm, render, upload, voice
@@ -279,6 +280,14 @@ def _paintings(mantra, workdir):
     made = []
     for k, scene in enumerate(SCENES):
         p = workdir / f"art_{k}.jpg"
+        # A refusal minutes after the daily reset was temporary (Shorts drew fine 2 h later): wait and retry
+        # a few times before falling back to earlier paintings.
+        for wait in (60, 120, 240) if k < 2 else ():  # retry only early on: never stall the whole run
+            if "cloudflare" not in footage._disabled:
+                break
+            log.info("Image service refused; retrying in %d s", wait)
+            time.sleep(wait)
+            footage._disabled.discard("cloudflare")
         art = footage.ai_image(scene.format(icon=ICON[mantra["icon"]]), p,
                                shape="Square composition, the deity centred with the whole head and crown in view")
         if art and render.looks_ok(p, True):

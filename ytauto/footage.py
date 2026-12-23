@@ -244,7 +244,7 @@ def ai_image(prompt, out_path, shape="Vertical composition with the subject cent
                           headers={"Authorization": f"Bearer {config.CF_API_TOKEN}"},
                           json={"prompt": full[:2000], "steps": AI_STEPS}, timeout=90)
         if r.status_code == 429 or (not r.ok and "neuron" in r.text.lower()):
-            log.warning("Cloudflare free image quota used up for today")
+            log.warning("Cloudflare refused the image (HTTP %s: %s); no more AI images this run", r.status_code, r.text[:160])
             _disabled.add("cloudflare")
             return None
         r.raise_for_status()
