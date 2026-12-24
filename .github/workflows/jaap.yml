@@ -65,6 +65,15 @@ jobs:
           python -m ytauto.jaap $flag $auto
           rm -f token.json
 
+      - name: Stock paintings for the next days' deities
+        if: always()
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python -m ytauto.jaap --stock || true
+
       - name: Keep a 90 s preview and the thumbnail
         if: always()
         uses: actions/upload-artifact@v4

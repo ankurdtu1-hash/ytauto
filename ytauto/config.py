@@ -48,7 +48,7 @@ PROFILES = {
         "voice": "hi-IN-SwaraNeural",
         "topic_mode": "trending",
         "data_dir": "data/trending",
-        "publish_slots": "12:00,19:00",  # news: two fresh Shorts a day (project 1 quota has room: 3 uploads)
+        "publish_slots": "19:00",  # one strong Short at the evening peak (Dec 2026: two a day of minor news got 1-10 views)
         "category": "24",
         "art_style": "vibrant cinematic digital illustration, dramatic lighting, rich colours, high detail",
         "seeds": ["cricket news hindi", "bollywood news hindi", "trending news hindi"],  # YouTube searches for competitor research

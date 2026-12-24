@@ -179,32 +179,38 @@ Metadata rules (optimise click-through rate):
                                 "No text, letters, numbers, brand logos or flags anywhere")
     effort = "low" if kind == "short" else "medium"
     script = llm.structured(prompt, SCHEMA, system=SYSTEM, effort=effort)
+    def roman(script):  # the channel's titles are Hinglish in Roman letters; also the repeat check reads Roman words
+        if re.search(r"[ऀ-ॿ]", script["title"]):
+            log.warning("Title is in Devanagari; asking for a Roman-letter title")
+            fixed = llm.structured(f"Rewrite this YouTube title in Hinglish using Roman (English) letters only, keeping "
+                                   f"the emoji, numbers and meaning, 45-75 characters: {script['title']}",
+                                   {"type": "object", "properties": {"title": {"type": "string"}}, "required": ["title"],
+                                    "additionalProperties": False}, effort="low")
+            if fixed.get("title") and not re.search(r"[ऀ-ॿ]", fixed["title"]):
+                script["title"] = fixed["title"]
+        return script
+
+    script = roman(script)
     rejected = []
-    for _ in range(3):  # hard check: never the same topic twice
+    for _ in range(3):  # hard check: never the same topic twice (checked on the final Roman title)
         repeat = history.similar_title(script["title"])
         if not repeat:
             break
         log.warning("Topic repeats a past video (%s); asking for a different topic", repeat)
         rejected.append(f'"{script["title"]}" (repeats "{repeat}")')
-        script = llm.structured(prompt + "\n\nIMPORTANT: these topics were already covered, so choose a completely "
-                                "different subject (a different place, animal, brand, person or machine):\n"
-                                + "\n".join(rejected), SCHEMA, system=SYSTEM, effort=effort)
+        script = roman(llm.structured(prompt + "\n\nIMPORTANT: these topics were already covered, so choose a completely "
+                                      "different subject (a different place, animal, brand, person or machine):\n"
+                                      + "\n".join(rejected), SCHEMA, system=SYSTEM, effort=effort))
     else:
         if history.similar_title(script["title"]):
             raise RuntimeError("Could not find a topic that is not a repeat; skipping today rather than duplicating")
-    if re.search(r"[ऀ-ॿ]", script["title"]):  # the channel's titles are Hinglish in Roman letters
-        log.warning("Title is in Devanagari; asking for a Roman-letter title")
-        fixed = llm.structured(f"Rewrite this YouTube title in Hinglish using Roman (English) letters only, keeping "
-                               f"the emoji, numbers and meaning, 45-75 characters: {script['title']}",
-                               {"type": "object", "properties": {"title": {"type": "string"}}, "required": ["title"],
-                                "additionalProperties": False}, effort="low")
-        if fixed.get("title") and not re.search(r"[ऀ-ॿ]", fixed["title"]):
-            script["title"] = fixed["title"]
     words = sum(len(s["narration"].split()) for s in script["scenes"])
     if words < min_words:
         log.warning("Script has only %d words; asking for a longer one", words)
         longer = llm.structured(prompt + f"\n\nIMPORTANT: your last draft had only {words} words of narration. "
-                                f"Write {fmt['words']}, in {fmt['scenes']} scenes.", SCHEMA, system=SYSTEM, effort=effort)
+                                f"Write {fmt['words']}, in {fmt['scenes']} scenes. Keep exactly the same topic and this title: "
+                                f"{script['title']}", SCHEMA, system=SYSTEM, effort=effort)
+        longer["title"] = script["title"]  # the redraft must not slip in a new (unchecked) topic
         if sum(len(s["narration"].split()) for s in longer["scenes"]) > words:
             script = longer
     return script

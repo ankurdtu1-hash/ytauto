@@ -11,6 +11,7 @@ import json
 import logging
 import math
 import re
+import shutil
 import subprocess
 import time
 from datetime import datetime, timedelta, timezone
@@ -247,8 +248,11 @@ def _takes(mantra, workdir, n=6):
 # ---------- pictures ----------
 
 ART_DIR = config.ROOT / "assets" / "deity"  # vetted paintings we made, reused when the free image quota is used up
-VET_SCHEMA = {"type": "object", "properties": {"ok": {"type": "array", "items": {"type": "boolean"}}},
-              "required": ["ok"], "additionalProperties": False}
+VET_SCHEMA = {"type": "object", "properties": {"ok": {"type": "array", "items": {"type": "boolean"}},
+                                               "why": {"type": "array", "items": {"type": "string"},
+                                                       "description": "for each image, a few words on why it fails ('' if ok)"}},
+              "required": ["ok", "why"], "additionalProperties": False}
+STOCK = 12  # vetted paintings kept ready per deity, so a day without free image quota still has a video
 
 
 def _vet(paths, mantra):
@@ -267,27 +271,33 @@ def _vet(paths, mantra):
                                                  "data": base64.b64encode(small.read_bytes()).decode()}}]
         small.unlink()
     try:
-        ok = llm.structured(content, VET_SCHEMA, effort="low")["ok"]
+        answer = llm.structured(content, VET_SCHEMA, effort="low")
     except Exception as e:
         log.warning("Painting check failed (%s); keeping all", e)
         return paths
+    ok, why = answer["ok"], answer.get("why", [])
     keep = [p for p, good in zip(paths, ok) if good]
     log.info("Painting check: %d of %d look right", len(keep), len(paths))
+    for k, good in enumerate(ok):
+        if not good:
+            log.info("  rejected %s: %s", paths[k].name if k < len(paths) else k, why[k] if k < len(why) else "?")
     return keep
 
 
-def _paintings(mantra, workdir):
+def _draw(mantra, workdir, retry=True):
+    """Make 6 new paintings of the deity, keep the ones that pass the check, and add them to the deity's stock."""
     made = []
     for k, scene in enumerate(SCENES):
         p = workdir / f"art_{k}.jpg"
-        # A refusal minutes after the daily reset was temporary (Shorts drew fine 2 h later): wait and retry
-        # a few times before falling back to earlier paintings.
-        for wait in (60, 120, 240) if k < 2 else ():  # retry only early on: never stall the whole run
+        # A refusal minutes after the daily reset can be temporary: wait and retry a few times early on.
+        for wait in (60, 120, 240) if retry and k < 2 else ():
             if "cloudflare" not in footage._disabled:
                 break
             log.info("Image service refused; retrying in %d s", wait)
             time.sleep(wait)
             footage._disabled.discard("cloudflare")
+        if "cloudflare" in footage._disabled and not retry:
+            break
         art = footage.ai_image(scene.format(icon=ICON[mantra["icon"]]), p,
                                shape="Square composition, the deity centred with the whole head and crown in view")
         if art and render.looks_ok(p, True):
@@ -300,7 +310,16 @@ def _paintings(mantra, workdir):
         (cache / f"{stamp}_{p.name}").write_bytes(p.read_bytes())
     for old in sorted(cache.glob("*.jpg"))[:-24]:
         old.unlink()
-    if len(paths) < 4:  # top up from earlier days, newest first
+    log.info("%s: %d made, %d passed, %d in stock", mantra["deity"], len(made), len(paths),
+             len(list(cache.glob("*.jpg"))))
+    return paths, len(made)
+
+
+def _paintings(mantra, workdir):
+    paths, made = _draw(mantra, workdir)
+    stamp = workdir.name[:13]
+    if len(paths) < 6:  # top up from the stock, newest first
+        cache = ART_DIR / mantra["icon"]
         extra = [c for c in sorted(cache.glob("*.jpg"), reverse=True) if not c.name.startswith(stamp)]
         paths += extra[: 6 - len(paths)]
     if not paths and TEST_RUN:  # a no-upload test can still check sound, length and layout
@@ -308,9 +327,30 @@ def _paintings(mantra, workdir):
         _run(["-f", "lavfi", "-i", "gradients=s=1024x1024:c0=0xff9933:c1=0x8b1a1a:n=2", "-frames:v", "1", str(p)])
         paths = [p]
     if not paths:
-        raise RuntimeError("no deity painting: free image quota used up and no earlier paintings of this deity")
-    log.info("Deity paintings: %d new, %d in use", len(made), len(paths))
+        raise RuntimeError("no deity painting: none passed the check today and no earlier paintings of this deity")
+    log.info("Deity paintings: %d new, %d in use", made, len(paths))
     return paths
+
+
+def stock(days=3):
+    """Build up vetted paintings for the deities of the next few days, so the jaap never depends on that
+    morning's free image quota (the Shorts share it) or on one batch passing the check."""
+    today = datetime.now(IST).date()
+    icons = {}
+    for d in range(days):
+        for m in MANTRAS[(today + timedelta(days=d)).weekday()]:
+            icons.setdefault(m["icon"], m)
+    for icon, mantra in icons.items():
+        have = len(list((ART_DIR / icon).glob("*.jpg")))
+        if have >= STOCK:
+            continue
+        if "cloudflare" in footage._disabled:
+            log.info("Image quota used up; stock stops here")
+            break
+        workdir = config.OUTPUT_DIR / f"{datetime.now():%Y%m%d-%H%M}_stock_{icon}"
+        workdir.mkdir(parents=True, exist_ok=True)
+        _draw(mantra, workdir, retry=False)
+        shutil.rmtree(workdir, ignore_errors=True)
 
 
 def _clip(img, out, seconds):
@@ -554,10 +594,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-upload", action="store_true")
     parser.add_argument("--ahead-hours", type=float, default=0, help="skip unless the next free slot is this close")
+    parser.add_argument("--stock", action="store_true", help="only make paintings for the next days' deities")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if not config.JAAP_SLOTS:
         raise SystemExit(f"{config.CHANNEL_NAME} has no jaap_slots")
+    if args.stock:
+        stock()
+        return
     if args.ahead_hours and next_slot() - datetime.now(timezone.utc) > timedelta(hours=args.ahead_hours):
         log.info("Next jaap slot %s is already covered or far away; nothing to do", next_slot())
         return

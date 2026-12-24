@@ -40,10 +40,11 @@ FORMATS = {
 
 
 TRENDING_FORMATS = [
-    "what happened and why India is searching it",
-    "3 things to know about this trend",
-    "the story behind the trend",
-    "the surprising fact behind today's trend",
+    # Dec 2026 stats: a megastar plus one giant number won (Ronaldo 1000 goals 600 views, Harmanpreet, SRK, Rajini
+    # 300+); plain "what happened today" news got 1-10 views. So every format is a star story with a number payoff.
+    "the star behind today's trend: their struggle or turning point told like a mini film, ending on today's record",
+    "the giant number behind today's trend, and how the star got there",
+    "the story behind the trend: what led up to today, in three beats",
 ]
 HT = "{https://trends.google.com/trending/rss}"
 
@@ -165,7 +166,11 @@ headlines and an excerpt from one article for each:
 
 {trends}
 
-Pick the ONE trend that will make the most viewers stop scrolling, and explain it in the format "{video_format}".
+Pick the ONE trend that will make the most viewers stop scrolling, and tell it in the format "{video_format}".
+It must be about a household-name star (Kohli, Rohit, Dhoni, Bumrah, Sachin, Shubman Gill, Smriti Mandhana,
+Harmanpreet, SRK, Salman, Aamir, Ranbir, Allu Arjun, Prabhas, Rajinikanth, Ronaldo, Messi or similar fame) or a
+record-breaking number. Minor matches, league eliminators, squad lists, quotes and government schemes flopped
+(1-10 views): skip them even if they trend higher.
 
 What this channel's viewers watch (real stats): cricket and IPL Shorts (records, trades, auctions, star
 players) and big film stars or film releases get 5-15 times more views than anything else. Gold prices,
@@ -178,7 +183,7 @@ Hooks that worked: a star's name plus a shocking number or record ("No. 11 par c
 Rules:
 - Allowed: cricket and sports, movies, OTT and music releases, tech and gadget launches, science and space,
   festivals, exams and results, viral internet trends, weather (when nobody was hurt).
-- Never pick: politics or elections, religion or communal topics, crime, deaths, accidents, disasters, war,
+- Never pick: politics or elections, government schemes or rules, religion or communal topics, crime, deaths, accidents, disasters, war,
   celebrity gossip or personal lives, medical or financial advice. If a trend touches these, skip it.
 - Do not repeat a trend already covered:
 {past}
@@ -243,7 +248,10 @@ def short_brief(video_format):
 
 - Pick a fact about {config.CHANNEL_NICHE} that is well established and widely documented,
   that you are certain is correct, and that would surprise an Indian viewer. {config.PROFILES[config.PROFILE].get("angle", "")}
-- Visual first: pick a topic whose key moments can be SHOWN with real footage of the thing in action
+- The topic MUST belong to this channel's niche ({config.CHANNEL_NICHE}). A viewer who subscribed for that
+  niche must recognise it at once; never borrow another niche's topic (bridges, dams or ships on a money
+  channel, machines on an animal channel) just because it is visual.
+- Visual first, within the niche: pick a topic whose key moments can be SHOWN with real footage of the thing in action
   (machines, vehicles, factories, construction, animals, nature, space launches, everyday objects in use).
   Avoid topics that are mostly abstract ideas, history without footage, or talking. Explain how it works
   with big, specific numbers (tonnes, km/h, crore, metres), like a short documentary, not a story.
