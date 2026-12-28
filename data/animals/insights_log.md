@@ -84,3 +84,13 @@ Targets: Reach 50 subscribers and 25,000 total views in 30 days, 150 subscribers
 Best: 🪹 120 Din Band Diwar Mein! Hornbill Pakshi Ka Sacr (1419); 🦅 10,000 KM Bina Par Hilaye Flight! Ye Kaise Ho Sa (1400); 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1354)
 
 Weakest: 🐦 Titihari vs Kauwa: Kaun hai jungle ka sabse bada (3); 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (2)
+
+## 2026-12-28: 21 subs, 19013 views, 39 public Shorts
+
+High-retention Shorts on this channel rely on single-animal survival struggles, parental sacrifices, or physical superpowers introduced in under two seconds. Flops consistently result from dry academic intros, physics lectures, and meta-prompts like 'if you want to hear a story'. Moving forward, every Short must open directly on high visual stakes, maintain emotional tension, and end with an audio loop back to the hook.
+
+Targets: Reach 75 subscribers and 35,000 total channel views in 30 days, 200 subscribers and 80,000 total views in 60 days, and 500 subscribers with 150,000 total views in 90 days.
+
+Best: 🪹 120 Din Band Diwar Mein! Hornbill Pakshi Ka Sacr (1426); 🦅 10,000 KM Bina Par Hilaye Flight! Ye Kaise Ho Sa (1405); 🐦 Titihari Bird Ka Fake Injury Stunt! Dekho Karama (1357)
+
+Weakest: 🦡 12 Kg Ka Jeev 3 Sheron Par Bhari Pad Sakta Hai?  (3); 🌊 230 dB Ka Sound Weapon! Samundar Ke Shikari Kais (2); 🐸 900 Gram Ka Baap! 15 Metre Canal Khod Kar Bachai (1)
