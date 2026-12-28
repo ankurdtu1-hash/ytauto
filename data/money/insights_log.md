@@ -84,3 +84,13 @@ Targets: Reach 50 subscribers and 20,000 views in 30 days, 150 subscribers and 5
 Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1473); 🚗 ₹1 Lakh Ki Car Flop Kyu Hui? Asli Sach 😱 #Shorts (1183); Maggi ka asli sach! #Shorts (1060)
 
 Weakest: 💧 ₹4 Lakh me khareedi ₹7000 Crore ki Bisleri? 😱 #S (39); 📲 UPI 24 Ghante Band Ho Gaya To Kya Hoga? 😱 #Short (14); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (3)
+
+## 2026-12-28: 12 subs, 12664 views, 38 public Shorts
+
+High-performing Shorts leverage recognizable Indian brand heroes or tangible physical mechanics paired with a massive contrast hook in the first two seconds, such as Muthoot's 180 tons of gold vault or Tata Nano's marketing failure. Flops stem from preachy retail math breakdowns like Black Friday sale explanations and hypothetical 'what if' scenarios that lack a central brand protagonist. Moving forward, keep scripts under 40 seconds, open immediately with shocking visual or numerical statistics, and double down on brand masterstrokes and physical currency secrets.
+
+Targets: Reach 40 subscribers and 25,000 total views in 30 days, 100 subscribers and 60,000 total views in 60 days, and 250 subscribers and 120,000 total views in 90 days.
+
+Best: 🍪 ₹5 Mein Parle-G Kaise Bikta Raha 25 Saal? 😱 #Sho (1473); 🚗 ₹1 Lakh Ki Car Flop Kyu Hui? Asli Sach 😱 #Shorts (1183); 🏦 Australia Se Bhi Zyada Sona Is Desi Bank Ke Paas (1166)
+
+Weakest: 📲 UPI 24 Ghante Band Ho Gaya To Kya Hoga? 😱 #Short (14); 🍿 Why Movie Popcorn Costs ₹500: Cinema Business Tr (6); 🛍️ Black Friday Sale me 50% OFF ka Sach! MRP ka Kh (3)
