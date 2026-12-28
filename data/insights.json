@@ -1,71 +1,74 @@
 {
-  "summary": "Successful content in this niche relies on high-stakes narrative questions that create immediate curiosity about Puranic stories or rituals. Videos that provide a deep-dive into the 'Why' behind a mythological event or temple mystery perform significantly better than generic storytelling. Moving forward, I will prioritize 'The Hidden Science' behind devotion, combining deep faith with logical, awe-inspiring facts to sustain high viewer retention.",
+  "summary": "Temple mystery content like the floating Ganesh temple generated the highest view counts, proving that architectural anomalies blended with Puranic lore captivate viewers best. Pure mantra repetition videos flopped with retention below 12% because viewers rapidly scroll past static audio on Shorts. Flop story Shorts suffered from meta opening lines like 'Somvar ko jaaniye' instead of diving instantly into high-stakes narrative conflict. Moving forward, eliminate long chant videos and open every Short immediately with an intriguing Puranic question or sacred mystery.",
   "do_more": [
-    "Open every video with a high-stakes, specific mythological question in the first 1.5 seconds",
-    "Use dramatic, high-quality AI-generated visuals or stock footage of ancient temples and epic battles",
-    "Maintain a fast, authoritative narrative pace that moves directly into the 'Katha' or 'Mystery'",
-    "Add a loop-friendly ending that connects the final sentence back to the opening hook",
-    "Focus on the 'Why' (Logic/Science) behind popular rituals to provide unique value"
+    "Open narration in the first 1.5 seconds directly with an intriguing Puranic question or life-or-death crisis",
+    "Focus heavily on ancient temple architecture mysteries and sacred anomalies that trigger awe and curiosity",
+    "End every script with a loop-friendly sentence that seamlessly connects back to the opening hook phrase",
+    "Feature emotionally resonant devotee stories (such as Karmabai or Surdas) that highlight divine grace"
   ],
   "avoid": [
-    "Avoid long, flowery introductions that delay the actual story",
-    "Avoid controversial takes, gossip, or comparing deities in a demeaning way",
-    "Avoid stock images that look obviously fake or low-quality",
-    "Avoid passive storytelling that lacks a central 'mystery' or 'climax'"
+    "Avoid posting static 108-repeat mantra jaap Shorts as retention stays under 12%",
+    "Avoid meta announcements in hooks like 'Agar aap shanivar ko mandir jaate hain' or 'Somvar ko jaaniye'",
+    "Avoid slow background narration that delays the core mystery past the 3-second mark",
+    "Avoid obscure or unverified claims that contradict major Puranic texts and trigger negative comments"
   ],
   "hook_tips": [
-    "Ram Setu todne ke baad Prabhu Shri Ram ne waisa kyu kiya? (Trigger: Shock)",
-    "Jagannath Puri ke mandir mein woh adbhut cheez kya hai jo aaj bhi dhadakti hai? (Trigger: Curiosity)",
-    "Surdas ji ki awaaz sunkar Bhagwan Krishna ko daud kar kyun aana pada? (Trigger: Awe)",
-    "Pandavon ko 10,000 rishiyon ke shraap se bachne ka kya raasta mila? (Trigger: Forbidden Knowledge)"
+    "Ganesh ji ka ye mandir bina kisi sahare ke paani par kaise tairta hai? (Trigger: curiosity gap)",
+    "Yamraj ne jab 16 saal ke balak par kaalpaash phenka, tab Shivling se kya nikla? (Trigger: shock)",
+    "Shri Krishna ne apne hi putra Samba ko kyu diya tha bhayankar shraap? (Trigger: curiosity gap)",
+    "Jagannath Puri ke mandir ke andar aaj bhi kaunsi cheez dhadakti hai? (Trigger: awe)"
   ],
   "title_tips": [
-    "Use a powerful question format ending with emojis like 😱 or 🚩",
-    "Include high-interest keywords like 'Rahasya' (Mystery) or 'Chamatkar' (Miracle)",
-    "Keep titles under 60 characters for maximum mobile visibility"
+    "Frame titles as powerful mystery questions ending with expressive emojis like 😱 or 🚩",
+    "Place the key deity name or temple location within the first 3 words of the title",
+    "Use curiosity-inducing keywords like 'Rahasya', 'Chamatkar', or 'Asli Sach'"
   ],
   "hot_keywords": [
-    "sanatan dharma",
-    "ramayan katha",
-    "shiv puran",
-    "krishna leela",
-    "mahadev status",
-    "bhakti facts",
-    "ancient mysteries",
     "jagannath puri",
-    "hanuman katha"
+    "konark sun temple",
+    "garud puran",
+    "shiv puran",
+    "ramayan rahasya",
+    "hanuman leela",
+    "krishna katha",
+    "markandeya rishi",
+    "ahiravan katha",
+    "sanatan dharma facts",
+    "bhakti shorts"
   ],
   "topic_ideas": [
-    "Jagannath Puri mandir mein woh kaunsi vastu hai jo aaj bhi jeewit mehsoos hoti hai? (trigger: shock; feeling: pride)",
-    "Surdas ji ki bhakti mein aisi kya shakti thi ki swayam Krishna ko aana pada? (trigger: curiosity gap; feeling: pride)",
-    "Pandavon ne 10,000 rishiyon ke shraap ka samna kaise kiya? (trigger: forbidden knowledge; feeling: awe)",
-    "Jalandhar ne Bhagwan Vishnu ko 'Jijashri' kyun kaha? Shiv Puran ka rahasya (trigger: curiosity gap; feeling: shock)",
-    "Markandeya Rishi ko sirf 5 saal ki aayu mili thi, phir woh amra kaise hue? (trigger: shock; feeling: awe)",
-    "Garud Puran ke anusar mrityu ke baad aatma ki pehli raat kahaan hoti hai? (trigger: fear; feeling: awe)",
-    "Yadav vansh ka ant Bhagwan Krishna ke samne kaise hua? (trigger: curiosity gap; feeling: shock)"
+    "Jagannath Puri mandir mein Shri Krishna ka hriday aaj bhi kyu dhadakta hai? (trigger: curiosity gap; feeling: awe)",
+    "Garud Puran ke anusar mrityu ke baad aatma ki pehli raat kahan beet-ti hai? (trigger: forbidden knowledge; feeling: fear)",
+    "Panchmukhi Hanuman ne Ahiravan ka vadh Pataal Lok mein kaise kiya? (trigger: curiosity gap; feeling: awe)",
+    "Karmabai ki khichdi khane ke liye Swayam Jagannath ji kyu aate the? (trigger: curiosity gap; feeling: pride)",
+    "Neem Karoli Baba ne jab bhikhari ke roop mein chamatkar dikhaya (trigger: shock; feeling: awe)",
+    "Bhagwan Varah aur Mahadev ke beech kyu hua tha pralayankari yuddh? (trigger: curiosity gap; feeling: shock)",
+    "Surdas ji ki pukar sunkar Shri Krishna ko nange pair kyu daudna pada? (trigger: curiosity gap; feeling: pride)",
+    "Shri Ram ne Ravan vadh ke baad Rishi Agastya se kaunsa prayaschit pucha? (trigger: forbidden knowledge; feeling: awe)"
   ],
   "search_phrases": [
     "bhakti shorts hindi",
+    "bhakti shorts video",
+    "bhakti shorts kaise banaye",
     "bhagwan ki katha",
     "bhagwan ki katha kahani",
-    "sanatan dharma facts",
-    "ramayan ke rahasya",
-    "shiv puran katha shorts",
     "aaj ka din kis bhagwan ka hai",
-    "bhakti shorts kaise banaye",
-    "bhakti ai shorts"
+    "satyanarayan bhagwan ki katha",
+    "shiv puran katha shorts",
+    "ramayan ke rahasya",
+    "sanatan dharma facts"
   ],
   "gaps": [
-    "The astronomical timing behind ancient temple construction",
-    "Geographical identification of Puranic locations in modern maps",
-    "The linguistic evolution of mantras from Vedic Sanskrit to common usage",
-    "Explanation of symbolic offerings in various daily rituals"
+    "Detailed Puranic explanations of specific curses and their remedies in ancient scriptures",
+    "Architectural and astronomical alignments of ancient Sun temples across India",
+    "The complete story of Makardhwaj and Panchmukhi Hanuman in Pataal Lok",
+    "Scriptural background behind offering specific leaves and flowers to specific deities"
   ],
   "best_formats": [
-    "The Mythic Mystery: Presents a Puranic event as a logical anomaly to be solved.",
-    "The 'Why' Ritual Deep-dive: Explains the scientific or psychological reason behind a specific daily practice.",
-    "Devotional Listicle: Ranks avatars or stories based on specific heroic qualities."
+    "Puranic Mystery Explainer: Poses an impossible mythological event or temple anomaly and reveals the scriptural answer in 40 seconds.",
+    "Devotional Storytelling (Katha): Focuses on intense devotee-deity bonds with emotional highs and divine intervention.",
+    "Scriptural Fact Deep-Dive: Takes a lesser-known chapter from Garud Puran or Shiv Puran and breaks down its spiritual lesson."
   ],
-  "milestones": "Reach 25 subscribers and 400 average views per Short by day 30, grow to 75 subscribers and 750 views per Short by day 60, and achieve 180 subscribers with 1,200 views per Short by day 90.",
-  "updated": "2026-12-21"
+  "milestones": "Reach 25 subscribers and 350 average views per Short by day 30, grow to 60 subscribers and 700 average views per Short by day 60, and reach 120 subscribers with 1,200 average views per Short by day 90.",
+  "updated": "2026-12-28"
 }
