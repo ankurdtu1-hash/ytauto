@@ -84,3 +84,13 @@ Targets: Reach 15 subscribers and 6,000 views in 30 days, 40 subscribers and 15,
 Best: 🌲 9,550 saal purana ped! Ye amar kaise ho gaya? 😱  (686); 🌉 100 Feet Gehre Paani Mein Pillar Kaise Bana? 😱 # (605); 🪞 10,000 Sq Km Bada Mirror! Zameen Par Aasman Kais (470)
 
 Weakest: 🌊 1,642 Metre Gehri Jheel! 20% Meetha Paani Ek Jag (6); 🗿 80 Ton Ka Patthar 216 Feet Upar Kaise Pahunacha? (1); 💎 55 Ton Ka Ek Crystal! 58°C Heat Aur Janlewa Gufa (0)
+
+## 2026-12-28: 4 subs, 3545 views, 39 public Shorts
+
+Focusing on a single mind-bending visual mystery or engineering breakdown with concise scripts under 30 seconds produced peak view counts and strong retention up to 128%. Multi-fact listicles like three scary secrets and long historical backstories flopped heavily due to viewer drop-off. Moving forward, scripts must cut long setups, hook immediately with a concrete visual paradox, and focus on physical mechanics or geographical anomalies.
+
+Targets: Reach 12 subscribers and 5,000 views in 30 days, 30 subscribers and 12,000 views in 60 days, and 75 subscribers with 25,000 views in 90 days.
+
+Best: 🌲 9,550 saal purana ped! Ye amar kaise ho gaya? 😱  (686); 🌉 100 Feet Gehre Paani Mein Pillar Kaise Bana? 😱 # (605); 🪞 10,000 Sq Km Bada Mirror! Zameen Par Aasman Kais (471)
+
+Weakest: 🌊 2,700 Km Door Samandar Mein Space Graveyard? 😱 # (3); 💎 55 Ton Ka Ek Crystal! 58°C Heat Aur Janlewa Gufa (2); 🗿 80 Ton Ka Patthar 216 Feet Upar Kaise Pahunacha? (1)
