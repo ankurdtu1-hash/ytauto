@@ -108,3 +108,13 @@ Targets: Reach 35 subscribers and 15,000 views within 30 days, 85 subscribers an
 Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1318); हार्दिक अब पंजाब में! IPL 2027 का सबसे बड़ा ट्रेड  (893); टीम इंडिया दो हिस्सों में! IND vs NZ चौथे वनडे से  (893)
 
 Weakest: 🏏 GAMBHIR UNDER FIRE! BCCI Ki 3 Badi Khabrein 😱 #S (6); 🏏 ILT20 Eliminator Match: MIE vs DCP Mein Kaun Jee (3); 🏏 KANE WILLIAMSON Naye Head Coach! Sab Dang 😱 #Sho (1)
+
+## 2026-12-28: 16 subs, 10124 views, 50 public Shorts
+
+Shorts focused on legendary global athletes like Cristiano Ronaldo, high-stakes Indian cricket milestones, and massive movie updates like SRK's King secured high watch time above 70% and generated the highest view counts. In contrast, fringe overseas T20 franchise updates, technical coaching shifts, and generic astronomy explainers flopped with low single-digit views. Moving forward, every script must immediately open with an astonishing numerical stat in the first 1.5 seconds and exclusively feature mainstream Indian sports stars or mega pop-culture events.
+
+Targets: Reach 30 subscribers and 12,500 views within 30 days, 65 subscribers and 25,000 views within 60 days, and 120 subscribers with 45,000 views within 90 days.
+
+Best: नंबर 11 पर छक्का! Arshdeep Singh का नया रिकॉर्ड #S (1318); Ronaldo की 7 नंबर जर्सी क्यों बदल रही है? #Shorts (792); ⚽ 12 Goals Away! Ronaldo 1000 Goals Ka Maha Record (600)
+
+Weakest: 🏏 10 Khiladi Bahar! Shreyas Iyer Baney Naye T20 Ca (2); 🏏 2011 Mein Team Se Bahar, 2026 Mein ODI Ka No.1 S (1); 🏏 KANE WILLIAMSON Naye Head Coach! Sab Dang 😱 #Sho (1)
